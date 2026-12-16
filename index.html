@@ -442,17 +442,18 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
 .ttl{position:absolute;left:900px;right:120px;top:0;bottom:0;display:flex;align-items:center;transition:opacity .6s}
 .ttl .t{font-size:76px}
 .zs.z1 .ttl{opacity:0}
-.cal{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;gap:40px;pointer-events:none;opacity:0;transition:opacity .5s}
+.cal{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;gap:40px;pointer-events:none;opacity:0;transition:opacity .55s ease}
 .cal::before{content:"";position:absolute;inset:0;background:rgba(5,8,38,.82);z-index:-1}
 .cal.col{flex-direction:column;gap:22px}
 .cal.on{opacity:1}
 .crop{border-radius:4px;background-repeat:no-repeat;box-shadow:0 0 0 3px rgba(255,170,240,.9),0 0 40px rgba(240,130,255,.55),0 30px 80px rgba(0,0,20,.8)}
-.cal.on .crop{animation:cin .8s var(--e) both;animation-delay:calc(.1s + var(--j)*.25s)}
+
 @keyframes cin{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
 .ne{font:500 64px/1 var(--serif);font-style:normal;color:#ff8ad8;text-shadow:0 0 24px rgba(255,120,220,.8)}
 .cal.on .ne{animation:cin .6s var(--e) .2s both}
-.ob{position:absolute;border-radius:2px;box-shadow:0 0 0 2px #ff8ad8,0 0 16px rgba(255,120,220,.8);pointer-events:none}
+.ob{position:absolute;border-radius:2px;animation:obin .5s ease both;box-shadow:0 0 0 2px #ff8ad8,0 0 16px rgba(255,120,220,.8);pointer-events:none}
 .pz.z1 .hint,.pz.zd .hint{opacity:0!important}
+@keyframes obin{from{opacity:0}to{opacity:1}}
 </style>
 <style>
 .vz{position:absolute;inset:0}
@@ -843,13 +844,22 @@ function pick(sv,side){const vb=sv.querySelector('.vb'),ps=[...sv.querySelectorA
  [vb,...ps].forEach(e=>e.style.transform=getComputedStyle(e).transform);sv.classList.add('picked');void sv.getBoundingClientRect();
  const a=side==='yes'?-17:17;vb.style.transform=`rotate(${a}deg)`;ps.forEach(e=>e.style.transform=`rotate(${-a}deg)`);
  sv.dataset.pick=side;sv.classList.toggle('pky',side==='yes');sv.classList.toggle('pkn',side==='no')}
-function papply(z){const cal=z.querySelector('.cal'),st=z._st,n=z._p.length;z.querySelectorAll('.ob').forEach(e=>e.remove());z.classList.toggle('z1',st>0&&st<=n);z.classList.toggle('zd',st>n);
- if(!(st>0&&st<=n)){cal.className='cal';return}
- const it=z._p[st-1],L=it.length,col=it.every(([f,x0,y0,x1,y1])=>(x1-x0)/(y1-y0)>1.6);
- cal.innerHTML=it.map(([f,x0,y0,x1,y1],i)=>{const im=z._figs[f].querySelector('img'),iw=im.naturalWidth||1,ih=im.naturalHeight||1,bw=x1-x0,bh=y1-y0,k=Math.min(col?1400/bw:(1560/L-60)/bw,col?(700/L-(L>1?40:0))/bh:700/bh,3.2);
-  z._figs[f].insertAdjacentHTML('beforeend',`<i class="ob" style="left:${x0/iw*100}%;top:${y0/ih*100}%;width:${bw/iw*100}%;height:${bh/ih*100}%"></i>`);
-  return (i&&z.dataset.ne?'<em class="ne">≠</em>':'')+`<div class="crop" style="--j:${i};width:${bw*k}px;height:${bh*k}px;background-image:url('${im.getAttribute('src')}');background-size:${iw*k}px ${ih*k}px;background-position:${-x0*k}px ${-y0*k}px"></div>`}).join('');
- cal.className='cal'+(col?' col':'');void cal.offsetWidth;cal.classList.add('on')}
+function flyTo(el,r,k){const a=el.getBoundingClientRect();return `translate(${(r.left+r.width/2-a.left-a.width/2)/k}px,${(r.top+r.height/2-a.top-a.height/2)/k}px) scale(${Math.max(.05,r.width/a.width)})`}
+function papply(z){const cal=z.querySelector('.cal'),st=z._st,n=z._p.length,k=stage.getBoundingClientRect().width/1920,tok=(z._tok=(z._tok||0)+1);
+ z.classList.toggle('z1',st>0&&st<=n);z.classList.toggle('zd',st>n);clearTimeout(z._pt);
+ const old=[...cal.querySelectorAll('.crop')];
+ old.forEach(c=>{const ob=z.querySelector('.ob[data-j="'+c.dataset.j+'"]');c.style.transition='transform .65s cubic-bezier(.6,0,.25,1),opacity .55s ease .1s';if(ob)c.style.transform=flyTo(c,ob.getBoundingClientRect(),k);c.style.opacity='0'});
+ cal.querySelectorAll('.ne').forEach(e=>{e.style.transition='opacity .3s';e.style.opacity=0});
+ const show=st>0&&st<=n;
+ if(!show){z._pt=setTimeout(()=>{if(z._tok!==tok)return;cal.classList.remove('on')},old.length?250:0);setTimeout(()=>{if(z._tok!==tok)return;cal.innerHTML='';z.querySelectorAll('.ob').forEach(e=>e.remove())},800);return}
+ z._pt=setTimeout(()=>{if(z._tok!==tok)return;z.querySelectorAll('.ob').forEach(e=>e.remove());
+  const it=z._p[st-1],L=it.length,col=it.every(([f,x0,y0,x1,y1])=>(x1-x0)/(y1-y0)>1.6);
+  cal.innerHTML=it.map(([f,x0,y0,x1,y1],i)=>{const im=z._figs[f].querySelector('img'),iw=im.naturalWidth||1,ih=im.naturalHeight||1,bw=x1-x0,bh=y1-y0,kk=Math.min(col?1400/bw:(1560/L-60)/bw,col?(700/L-(L>1?40:0))/bh:700/bh,3.2);
+   z._figs[f].insertAdjacentHTML('beforeend',`<i class="ob" data-j="${i}" style="left:${x0/iw*100}%;top:${y0/ih*100}%;width:${bw/iw*100}%;height:${bh/ih*100}%"></i>`);
+   return (i&&z.dataset.ne?'<em class="ne">≠</em>':'')+`<div class="crop" data-j="${i}" style="width:${bw*kk}px;height:${bh*kk}px;background-image:url('${im.getAttribute('src')}');background-size:${iw*kk}px ${ih*kk}px;background-position:${-x0*kk}px ${-y0*kk}px"></div>`}).join('');
+  cal.className='cal'+(col?' col':'')+' on';
+  cal.querySelectorAll('.crop').forEach((c,i)=>{const ob=z.querySelector('.ob[data-j="'+i+'"]');c.style.transition='none';c.style.opacity='0';if(ob)c.style.transform=flyTo(c,ob.getBoundingClientRect(),k);void c.offsetWidth;
+   c.style.transition=`transform .8s cubic-bezier(.2,.8,.2,1) ${i*.12}s,opacity .45s ease ${i*.12}s`;c.style.transform='none';c.style.opacity='1'})},old.length?420:0)}
 document.querySelectorAll('.flips').forEach((f,fi)=>{const cs=[...f.querySelectorAll('.fc')];
  cs.forEach((c,j)=>{c.style.setProperty('--sd',(-j*1.3)+'s');c.style.setProperty('--bd',(j*1.7)+'s');c.querySelector('.bkf').innerHTML='<div class="shad"></div><div class="pend"><i></i><b><svg viewBox="0 0 150 94"><g class="lid"><path d="M4 47Q75-14 146 47Q75 108 4 47Z" fill="#f4f8ff" stroke="#2a2f9a" stroke-width="3"/><g class="ir"><circle cx="75" cy="47" r="27" fill="#2a45ff"/><circle cx="75" cy="47" r="27" fill="none" stroke="#7a4dff" stroke-width="5"/><circle cx="75" cy="47" r="13" fill="#050826"/><circle cx="66" cy="38" r="5" fill="#fff" opacity=".8"/></g></g></svg></b></div>';c.querySelector('.fi').insertAdjacentHTML('beforeend','<div class="flash"></div>')});
  f.insertAdjacentHTML('beforeend','<div class="hint4">Bấm chuột để lật từng thẻ</div>');
