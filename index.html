@@ -477,10 +477,11 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
 @keyframes rec{50%{color:#ff8ad8}}
 .vside{position:absolute;left:1270px;right:110px;top:110px;bottom:90px;display:flex;flex-direction:column;justify-content:center}
 .vside .t{font-size:68px}
-.trs{position:relative;margin-top:36px;height:330px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.trs{position:relative;margin-top:36px;height:420px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
 .trs p{font:400 23px/1.45 var(--sans);color:#cfd6ff;animation:tri .8s var(--e) both}
 .trs p b{font:700 15px/1 var(--mono);color:var(--cyan);margin-right:10px}
 .trs p em{font-style:italic;color:#9aa3d8;font-size:20px}
+.trs p i.who{font-style:normal;font-weight:600;color:#ffb8f0}
 .trs p:not(.old){color:#fff;font-size:26px}
 .trs p.old{opacity:.45;transition:opacity .8s}
 @keyframes tri{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -626,7 +627,7 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
 <section class="s ev-s zs" data-mode="tech" data-cx="401" data-h="780" data-src="a/ev15-2.jpg" data-iw="1536" data-ih="2048" data-z="[[795,1295,1015,1730],[560,1230,800,1720]]" data-l='["HOÀNG MỸ LINH","THẦY HIỆU PHÓ"]'><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
  <div class="sps"><img class="sph" src="a/sup2.jpg" alt="" style="--x:1028px;--y:550px;--r:-2deg;--d:2.6s"><img class="sph" src="a/sup3.jpg" alt="" style="--x:1587px;--y:550px;--r:1.5deg;--d:3.2s"></div><div class="spdim"></div><div class="dos" style="left:401px"></div></section>
 <!-- 16 Video 2B -->
-<section class="s ev-s vzs" data-track="[[0,0.56,0.47],[20,0.56,0.47],[23,0.62,0.5],[25,0.66,0.52],[35,0.66,0.52],[37,0.62,0.52],[60,0.62,0.52]]" data-kmax=".75" data-kt="40"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+<section class="s ev-s vzs" data-tr="[[1.5, &quot;Thầy: Linh, em biết thầy đã muốn nói chuyện này với em từ lâu rồi không?&quot;], [7.0, &quot;Thầy: Thầy luôn tìm cách để được gặp em, được nói chuyện với em. Có lẽ em cũng nhận ra điều đó.&quot;], [14.0, &quot;Thầy: Ban đầu thầy nghĩ đó chỉ là sự quan tâm bình thường. Nhưng càng ngày, thầy càng nhận ra không phải vậy.&quot;], [22.5, &quot;Linh: Thầy...&quot;], [24.5, &quot;Thầy: Thầy biết vị trí của mình không cho phép thầy nói những điều này. Nhưng thầy thực sự có tình cảm với em.&quot;], [34.5, &quot;Thầy: Thầy không mong em phải trả lời ngay. Thầy chỉ muốn em biết tình cảm của thầy là thật.&quot;], [41.0, &quot;Thầy: Em đừng vội tránh mặt thầy. Ít nhất hãy cho thầy cơ hội được giải thích...&quot;], [50.0, &quot;Thầy: Linh, thầy...&quot;]]" data-track="[[0,0.56,0.47],[20,0.56,0.47],[23,0.62,0.5],[25,0.66,0.52],[35,0.66,0.52],[37,0.62,0.52],[60,0.62,0.52]]" data-kmax=".75" data-kt="40"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
  <div class="vz"><div class="vmain"><video class="vm" src="a/video-2b.mp4" poster="a/ev16-1.jpg" controls playsinline preload="auto"></video><i class="trk"><b>THẦY HIỆU PHÓ</b></i></div>
  <div class="vzoom"><div class="vzin"><video class="vzv" src="a/video-2b.mp4" muted playsinline preload="auto"></video></div><i class="vscan"></i><span class="vk">ZOOM ×<em>1.3</em></span><span class="vrec">● THEO DÕI · THẦY HIỆU PHÓ</span></div>
  <div class="vside"><h2 class="t r" style="--i:2" data-t="ĐOẠN VIDEO QUAY LÉN 2B">ĐOẠN VIDEO QUAY LÉN 2B</h2><div class="trs"></div><p class="vhint">Bấm vào video để phát</p></div></div></section>
@@ -829,7 +830,7 @@ document.querySelectorAll('.vzs').forEach(z=>{const vm=z.querySelector('.vm'),vz
   Object.assign(trk.style,{left:(fx*100)+'%',top:(fy*100*960/960)+'%',width:(fw*100)+'%',height:(fh*100)+'%'});
   if(Math.abs(vz.currentTime-t)>.2)vz.currentTime=t;
   let n=-1;TR.forEach((c,i)=>{if(c[0]<=t)n=i});
-  if(n!==shown){if(n<shown)trs.innerHTML='';shown=n;trs.querySelectorAll('p').forEach(p=>p.classList.add('old'));const st=trs.children.length;for(let i=st;i<=n;i++){const p=document.createElement('p'),b=document.createElement('b');b.textContent=new Date(TR[i][0]*1000).toISOString().slice(15,19);const m=TR[i][1].match(/^(.*?)\s*(\([^)]*\))?$/),q=document.createElement('span');q.textContent=m[1];p.append(b,q);if(m[2]){const e=document.createElement('em');e.textContent=' '+m[2];p.append(e)};trs.append(p)}while(trs.children.length>6)trs.firstChild.remove()}
+  if(n!==shown){if(n<shown)trs.innerHTML='';shown=n;trs.querySelectorAll('p').forEach(p=>p.classList.add('old'));const st=trs.children.length;for(let i=st;i<=n;i++){const p=document.createElement('p'),b=document.createElement('b');b.textContent=new Date(TR[i][0]*1000).toISOString().slice(15,19);const m=TR[i][1].match(/^(?:(Thầy|Linh):\s*)?(.*?)\s*(\([^)]*\))?$/),q=document.createElement('span');q.textContent=m[2];p.append(b);if(m[1]){const w=document.createElement('i');w.className='who';w.textContent=m[1]+': ';p.append(w)}p.append(q);if(m[3]){const e=document.createElement('em');e.textContent=' '+m[3];p.append(e)};trs.append(p)}while(trs.children.length>6)trs.firstChild.remove()}
   if(!vm.paused)raf=requestAnimationFrame(upd)};
  vm.addEventListener('play',()=>{z.classList.add('zon');vz.currentTime=vm.currentTime;vz.play().catch(()=>{});cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)});
  vm.addEventListener('pause',()=>{vz.pause();cancelAnimationFrame(raf);upd()});
