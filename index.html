@@ -489,7 +489,7 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
 <style>
 .sps{position:absolute;inset:0}.sph{z-index:1}
 .techm .dos{z-index:2}
-.sph{position:absolute;left:var(--x);top:var(--y);width:400px;height:533px;object-fit:cover;transform:translate(-50%,-50%) rotate(var(--r));box-shadow:0 0 0 8px #e9ecf6,0 30px 80px rgba(0,0,20,.85);transition:left 1s cubic-bezier(.65,0,.25,1),top 1s cubic-bezier(.65,0,.25,1),transform 1s cubic-bezier(.65,0,.25,1),box-shadow .6s}
+.sph{position:absolute;left:var(--x);top:var(--y);width:370px;height:493px;object-fit:cover;transform:translate(-50%,-50%) rotate(var(--r));box-shadow:0 0 0 8px #e9ecf6,0 30px 80px rgba(0,0,20,.85);transition:left 1s cubic-bezier(.65,0,.25,1),top 1s cubic-bezier(.65,0,.25,1),transform 1s cubic-bezier(.65,0,.25,1),box-shadow .6s}
 .s.on .sph{animation:slam .6s cubic-bezier(.55,0,.6,1) backwards;animation-delay:var(--d)}
 @keyframes slam{0%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--r)*5)) scale(1.6)}70%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(.97)}85%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.01)}100%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}
 .sph.big{left:960px;top:540px;z-index:5;transform:translate(-50%,-50%) rotate(0) scale(1.6);box-shadow:0 0 0 6px #e9ecf6,0 0 0 9px #ff8ad8,0 0 90px rgba(255,120,220,.5)}
@@ -621,8 +621,8 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
  <div class="tm"></div></section>
 
 <!-- 15 Ảnh -->
-<section class="s ev-s zs" data-mode="tech" data-cx="270" data-src="a/ev15-1.jpg" data-iw="540" data-ih="1170" data-z="[[160,415,295,690],[255,325,460,660]]" data-l='["HOÀNG MỸ LINH","THẦY HIỆU PHÓ"]'><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
- <div class="sps"><img class="sph" src="a/sup1.jpg" alt="" style="--x:726px;--y:550px;--r:-2deg;--d:2.6s"><img class="sph" src="a/sup2.jpg" alt="" style="--x:1186px;--y:550px;--r:1.5deg;--d:3.2s"><img class="sph" src="a/sup3.jpg" alt="" style="--x:1646px;--y:550px;--r:-1.5deg;--d:3.8s"></div><div class="spdim"></div><div class="dos" style="left:270px"></div></section>
+<section class="s ev-s zs" data-mode="tech" data-cx="337" data-h="780" data-src="a/ev15-2.jpg" data-iw="1536" data-ih="2048" data-z="[[795,1295,1015,1730],[560,1230,800,1720]]" data-l='["HOÀNG MỸ LINH","THẦY HIỆU PHÓ"]'><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="sps"><img class="sph" src="a/sup2.jpg" alt="" style="--x:860px;--y:550px;--r:-2deg;--d:2.6s"><img class="sph" src="a/sup3.jpg" alt="" style="--x:1275px;--y:550px;--r:1.5deg;--d:3.2s"><img class="sph" src="a/ev15-1.jpg" alt="" style="--x:1690px;--y:550px;--r:-1.5deg;--d:3.8s"></div><div class="spdim"></div><div class="dos" style="left:337px"></div></section>
 <!-- 16 Video 2B -->
 <section class="s ev-s vzs"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
  <div class="vz"><div class="vmain"><video class="vm" src="a/video-2b.mp4" poster="a/ev16-1.jpg" controls playsinline preload="auto"></video><i class="trk"><b>THẦY HIỆU PHÓ</b></i></div>
@@ -775,7 +775,7 @@ const S=[...document.querySelectorAll('.s')];
 const N=S.length;
 const amb='<div class="amb"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="st"></i><i class="st"></i><i class="st"></i><i class="gl"></i><i class="gl"></i></div>';
 S.forEach(s=>{const bg=s.querySelector('.bg');if(bg&&!bg.classList.contains('solid')&&!bg.classList.contains('ev')&&!bg.classList.contains('ig'))bg.insertAdjacentHTML('afterend',amb)});
-document.querySelectorAll('.zs').forEach(z=>{const iw=+z.dataset.iw,ih=+z.dataset.ih,H=Math.round(Math.min(850,1640*ih/iw)),W=Math.round(H*iw/ih),d=z.querySelector('.dos'),mode=z.dataset.mode||'dossier';d.style.setProperty('--w',W+'px');d.style.setProperty('--h',H+'px');d.style.setProperty('--src',`url("${z.dataset.src}")`);z.classList.add(mode+'m');
+document.querySelectorAll('.zs').forEach(z=>{const iw=+z.dataset.iw,ih=+z.dataset.ih,H=Math.round(+z.dataset.h||Math.min(850,1640*ih/iw)),W=Math.round(H*iw/ih),d=z.querySelector('.dos'),mode=z.dataset.mode||'dossier';d.style.setProperty('--w',W+'px');d.style.setProperty('--h',H+'px');d.style.setProperty('--src',`url("${z.dataset.src}")`);z.classList.add(mode+'m');
  z._r=JSON.parse(z.dataset.z);z._k=W/iw;z._W=W;z._H=H;z._cx=+(z.dataset.cx||960);z._st=0;z._sp=[...z.querySelectorAll('.sph')];z._steps=z._r.length+1+z._sp.length;z._apply=()=>zapply(z);
  let hint='Bấm chuột để xem các đoạn được đánh dấu',hd='1.8s';
  if(mode==='dossier'){const pn=n=>`<div class="pn p${n}"><u></u><em></em></div>`;hd='4.6s';
