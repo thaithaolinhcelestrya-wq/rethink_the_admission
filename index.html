@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Admission D-Day</title>
+<meta name="claude:search" content="A 33-slide animated presentation for The Admission, an interactive social court event by ReThink. It walks an audience-jury through the court notes, parties, rules, oath, evidence, timed votes and the final verdict. Deep blue and violet courtroom illustrations with glowing eyes, glass orbs and light streaks; keyboard-driven like a slide deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#050826;--deep:#0a1050;--blue:#2a45ff;--violet:#7a4dff;--cyan:#9fe4ff;--pink:#f2a6ff;--ink:#eef0ff;--soft:#b9c2f5;--e:cubic-bezier(.2,.7,.15,1);--serif:"Noto Serif Display",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#02030f;color:var(--ink);font-family:var(--sans);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--navy)}
+.s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s cubic-bezier(.45,0,.2,1),visibility 0s 1.2s}
+.s.on{opacity:1;visibility:visible;z-index:2;transition:opacity .9s cubic-bezier(.45,0,.2,1)}
+.s.on.out{opacity:1;z-index:1;transition:none}
+.swapin{transition:none!important;opacity:1!important}
+.swapin .bg{opacity:0}
+.swapin .dos{animation:swin 1.5s cubic-bezier(.55,0,.25,1) both}
+.swapped.plainm .pimg{animation:none!important}
+.swapout .dos{animation:swout 1.5s cubic-bezier(.55,0,.25,1) both}
+.swapout .hint,.swapin .hint{opacity:0!important}
+@keyframes swin{0%{opacity:0;transform:translateX(160px) rotate(4deg) scale(.9)}20%{opacity:1}45%{transform:translateX(560px) rotate(7deg) scale(.94)}100%{opacity:1;transform:none}}
+@keyframes swout{0%{transform:none}45%{transform:translateX(-560px) rotate(-7deg) scale(.96)}100%{transform:translateX(0) rotate(-2deg) scale(.9);opacity:.35}}
+.s .ct,.s .evd,.s .vt,.s .tclock,.s .timer{transition:transform 1.2s cubic-bezier(.2,.7,.15,1)}
+.s.out .ct,.s.out .evd,.s.out .vt,.s.out .tclock,.s.out .timer{transform:translateY(-26px) scale(.985)}
+.s.out .bg{transform:scale(1.03);transition:transform 1.2s cubic-bezier(.45,0,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r{opacity:1!important}}
+</style>
+</head>
+<body>
+<style>
+/* backgrounds */
+.bg{position:absolute;inset:0;overflow:hidden;background:var(--navy)}
+.bg img{position:absolute;display:block}
+.s.on .bg img{animation:kb 26s var(--e) both}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.court img{left:0;top:0;width:1920px;transform-origin:50% 40%}
+.court::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,38,.05) 0%,rgba(5,8,38,.25) 40%,rgba(5,8,38,.85) 62%,var(--navy) 72%)}
+.dim::after{background:linear-gradient(180deg,rgba(5,8,38,.62) 0%,rgba(5,8,38,.82) 45%,var(--navy) 70%)}
+.vote img{left:240px;top:60px;width:2400px;transform-origin:1199px 390px}
+.vote::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 22%,rgba(5,8,38,.82) 40%,rgba(5,8,38,.2) 62%,rgba(5,8,38,0) 80%),linear-gradient(180deg,rgba(5,8,38,0) 70%,var(--navy) 100%)}
+.ig .igw{position:absolute;left:0;top:-640px;width:1920px;height:2400px;transform-origin:50% 55%}
+.s.on .igw{animation:kb 26s var(--e) both}
+.igw img{position:absolute;left:0;top:0;width:100%}
+.s.on .bg .igw img{animation:none}
+.igw img.gav{transform-origin:99% 0}
+.s.on .bg .igw img.gav{animation:strike 2.2s cubic-bezier(.45,0,.55,1) 1.6s both}
+@keyframes strike{0%{transform:rotate(0)}42%{transform:rotate(9deg)}60%{transform:rotate(10deg);animation-timing-function:cubic-bezier(.8,0,1,.5)}70%{transform:rotate(-1.2deg)}76%{transform:rotate(.7deg)}84%,100%{transform:rotate(0)}}
+.imp{position:absolute;width:260px;height:90px;margin:-45px 0 0 -130px;border-radius:50%;border:3px solid rgba(200,230,255,.9);box-shadow:0 0 30px rgba(160,200,255,.8);opacity:0;transform:rotate(-28deg)}
+.imp.i2{border-color:rgba(242,166,255,.8)}
+.s.on .imp{animation:imp 1.4s ease-out 3.15s both}.s.on .imp.i2{animation-delay:3.3s}
+@keyframes imp{0%{opacity:0;transform:rotate(-28deg) scale(.3)}10%{opacity:1}100%{opacity:0;transform:rotate(-28deg) scale(2.4)}}
+.lid{position:absolute;clip-path:ellipse(50% 50% at 50% 50%);background:linear-gradient(180deg,var(--a),var(--b));border-bottom:3px solid #1b2a8a;transform-origin:50% 0;transform:scaleY(0)}
+.s.on .lid{animation:blink var(--d) ease-in-out var(--dl) infinite}
+@keyframes blink{0%,90%,100%{transform:scaleY(0)}94%{transform:scaleY(1.02)}}
+.bm2{position:absolute;left:30%;top:29.9%;width:40%;height:40%;transform-origin:50% 0}
+.cone{position:absolute;inset:0;clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(220,240,255,.42),rgba(170,200,255,.16) 60%,rgba(170,200,255,0))}
+.pool{position:absolute;left:10%;right:10%;bottom:-6%;height:14%;border-radius:50%;background:radial-gradient(rgba(220,235,255,.35),transparent 70%)}
+.s.on .bm2{animation:beam 7s ease-in-out infinite alternate}
+@keyframes beam{0%{transform:rotate(9deg)}100%{transform:rotate(-9deg)}}
+
+.ig::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 52%,rgba(5,8,38,.15),rgba(5,8,38,.78) 100%),linear-gradient(180deg,rgba(5,8,38,.4),rgba(5,8,38,0) 30%,rgba(5,8,38,.55) 100%)}
+.frame img{right:0;top:0;width:1080px;height:1080px}
+.frame::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 72% 50%,#1b2bb0,var(--navy) 70%)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 26%,rgba(5,8,38,.75) 40%,rgba(5,8,38,0) 55%,rgba(5,8,38,0) 85%,rgba(5,8,38,.8) 100%)}
+.ev{background:radial-gradient(ellipse 75% 70% at 50% 42%,#0b1745,#050a22 55%,#02030b 100%)}.ev img,.ev .beam{display:none}
+.ev::after{content:none}
+.beam{position:absolute;left:50%;top:-40px;width:1500px;height:1160px;margin-left:-750px;background:linear-gradient(180deg,rgba(150,180,255,.32),rgba(90,110,255,.12) 55%,rgba(90,110,255,0) 100%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:.7}
+.s.on .beam{animation:flick 7s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.7}45%{opacity:.55}50%{opacity:.78}}
+/* ambient */
+.amb{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(230,245,255,.5),rgba(140,190,255,.2) 42%,rgba(80,110,255,.06) 66%,transparent 70%);opacity:.55}
+.o1{width:300px;height:300px;left:-90px;top:640px}.o2{width:200px;height:200px;right:-50px;top:160px}.o3{width:120px;height:120px;right:260px;bottom:40px;opacity:.35}
+.s.on .orb{animation:drift 16s ease-in-out infinite alternate}.s.on .o2{animation-duration:21s;animation-delay:-6s}.s.on .o3{animation-duration:13s;animation-delay:-3s}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(26px,-38px)}}
+.st{position:absolute;left:0;height:2px;width:520px;background:linear-gradient(90deg,transparent,rgba(170,205,255,.55),transparent);transform:translateX(-600px)}
+.st:nth-of-type(4){top:212px}.st:nth-of-type(5){top:618px;width:760px}.st:nth-of-type(6){top:944px}
+.s.on .st{animation:sweep 11s linear infinite}.s.on .st:nth-of-type(5){animation-duration:15s;animation-delay:-7s}.s.on .st:nth-of-type(6){animation-duration:9s;animation-delay:-4s}
+@keyframes sweep{to{transform:translateX(2600px)}}
+.gl{position:absolute;width:170px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(255,120,200,0),rgba(255,130,210,.9),rgba(120,230,255,.9),rgba(120,230,255,0));transform:rotate(24deg);opacity:0}
+.gl:nth-of-type(7){left:300px;top:300px}.gl:nth-of-type(8){right:340px;top:720px;transform:rotate(-30deg)}
+.s.on .gl{animation:glint 8s ease-in-out infinite}.s.on .gl:nth-of-type(8){animation-delay:-4s}
+@keyframes glint{0%,70%,100%{opacity:0}80%{opacity:.85}}
+/* reveal */
+.r{opacity:0}
+.s.on .r{animation:rise 1.1s var(--e) both;animation-delay:calc(var(--i,0)*140ms + 550ms)}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+/* chrome */
+#chrome{position:absolute;inset:0;pointer-events:none;z-index:5;text-shadow:0 1px 12px rgba(5,8,38,.95),0 0 3px rgba(5,8,38,.9);transition:opacity .6s}
+#chrome.hide{opacity:0}
+.brand{position:absolute;left:72px;top:46px;font:500 22px/1 var(--serif);letter-spacing:.06em;color:#dfe3ff}
+.brand i{font-family:var(--serif);font-style:italic;color:var(--pink)}
+.case{position:absolute;right:72px;top:46px;font:500 22px/1 var(--serif);letter-spacing:.08em;color:#dfe3ff}
+#num{position:absolute;right:72px;bottom:40px;font:400 20px/1 var(--mono);color:var(--soft)}
+#num b{color:#fff;font-weight:700}
+#bar{position:absolute;left:72px;bottom:50px;width:1500px;height:2px;background:rgba(160,180,255,.18)}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .8s var(--e)}
+/* type */
+.ct{position:absolute;inset:0;padding:130px 140px 110px;display:flex;flex-direction:column;justify-content:center}
+.t{position:relative;margin:0;font:500 76px/1.08 var(--serif);letter-spacing:.01em;text-transform:uppercase;background:linear-gradient(180deg,#fff 20%,#f0c6ff 62%,#d98cf5);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:100% 100%}
+.t::before{content:attr(data-t);white-space:pre-line;position:absolute;inset:0;color:transparent;text-shadow:0 0 34px rgba(220,140,255,.55),0 0 2px rgba(255,220,255,.4);z-index:-1}
+.c{text-align:center}
+p{margin:0}
+.lead{font:400 30px/1.5 var(--sans);color:#dfe4ff}
+</style>
+<div id="stage">
+
+<!-- 1 Intro -->
+<section class="s" data-chrome="0">
+ <div class="bg court"><img src="a/fb.jpg" alt=""></div>
+ <style>
+ .intro .top{position:absolute;left:0;right:0;top:64px;text-align:center}
+ .isc{font:500 48px/1 var(--serif);letter-spacing:.04em;background:linear-gradient(180deg,#fff,#e8b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+ .rt{margin-top:14px;font:500 30px/1 var(--serif);letter-spacing:.06em;color:#fff}
+ .rt i{font-style:italic;font-size:40px;color:#fff;letter-spacing:0;margin-right:2px}
+ .intro .bot{position:absolute;left:0;right:0;bottom:92px;text-align:center}
+ .bev{font:400 150px/1.02 var(--serif);background:linear-gradient(180deg,#ffffff 10%,#f4cfff 45%,#d27df2 95%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+ .bev::before{content:attr(data-t);position:absolute;inset:0;color:transparent;text-shadow:0 0 50px rgba(220,140,255,.6);z-index:-1;white-space:pre-line}
+ .adm{margin-top:28px;font:500 58px/1 var(--serif);letter-spacing:.05em;color:#fff;text-shadow:0 0 30px rgba(160,190,255,.7)}
+ </style>
+ <div class="ct intro">
+  <div class="top"><div class="isc r">INTERACTIVE SOCIAL COURT</div><div class="rt r" style="--i:1"><i>Re</i>THINK</div></div>
+  <div class="bot"><div class="bev r" style="--i:3" data-t="Behind&#10;Everyday Verdicts">Behind<br>Everyday Verdicts</div><div class="adm r" style="--i:5">THE ADMISSION</div></div>
+ </div>
+</section>
+
+<!-- 2 Video 1 -->
+<section class="s">
+ <div class="bg court dim"><img src="a/fb.jpg" alt=""></div>
+ <style>
+ .vid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px}
+ .screen{position:relative;width:1180px;aspect-ratio:16/9;border:1px solid rgba(170,195,255,.4);background:radial-gradient(ellipse at 50% 45%,rgba(60,90,255,.35),rgba(5,8,38,.9) 70%);box-shadow:0 0 80px rgba(70,100,255,.35),inset 0 0 120px rgba(5,8,38,.8);display:grid;place-items:center}
+ .play{width:128px;height:128px;border-radius:50%;border:2px solid rgba(220,235,255,.7);display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(230,245,255,.4),rgba(90,130,255,.15) 60%)}
+ .play::after{content:"";margin-left:10px;border-left:38px solid #fff;border-top:24px solid transparent;border-bottom:24px solid transparent}
+ .s.on .play{animation:pulse 3.2s ease-in-out infinite}
+ @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(160,200,255,.45)}50%{box-shadow:0 0 0 26px rgba(160,200,255,0)}}
+ </style>
+ <div class="ct vid">
+  <h2 class="t r" data-t="VIDEO 1">VIDEO 1</h2>
+  <div class="screen r" style="--i:2"><div class="play"></div></div>
+ </div>
+</section>
+
+<!-- 3 Lưu ý -->
+<section class="s">
+ <div class="bg court dim"><img src="a/fb.jpg" alt=""></div>
+ <style>
+ .h2b{text-align:center;margin-bottom:64px}
+ .h2b .t{font-size:66px}
+ .cols{display:grid;gap:36px}
+ .c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .card{position:relative;padding:44px 40px 46px;background:linear-gradient(180deg,rgba(110,135,255,.16),rgba(40,55,170,.1));border:1px solid rgba(170,190,255,.26);border-radius:6px;box-shadow:0 30px 70px rgba(2,4,25,.5)}
+ .card::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,220,255,.8),transparent)}
+ .n{font:700 26px/1 var(--mono);color:var(--cyan);display:flex;align-items:center;gap:14px;margin-bottom:26px}
+ .n::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(159,228,255,.6),transparent)}
+ .card h3{margin:0 0 18px;font:500 38px/1.2 var(--serif);color:#fff}
+ .card p{font:400 27px/1.6 var(--sans);color:#d6dcfb}
+ </style>
+ <div class="ct">
+  <div class="h2b"><h2 class="t r" data-t="LƯU Ý VỀ PHIÊN TÒA&#10;THE ADMISSION">LƯU Ý VỀ PHIÊN TÒA<br>THE ADMISSION</h2></div>
+  <div class="cols c3">
+   <div class="card r" style="--i:2"><div class="n">1</div><h3>Tính chất phiên tòa</h3><p>The Admission là một phiên tòa xã hội giả lập, không đặt nặng yếu tố pháp lý mà tập trung khai thác các vấn đề và thông điệp xã hội. Đây là phiên tòa duy nhất được tổ chức để xem xét vụ việc, vì vậy, các lời khai và chứng cứ được trình bày sẽ là cơ sở để Bồi thẩm đoàn đưa ra nhận định.</p></div>
+   <div class="card r" style="--i:3"><div class="n">2</div><h3>Tính chất hư cấu</h3><p>Toàn bộ câu chuyện, nhân vật và tình tiết đều được xây dựng hư cấu, không nhằm ám chỉ hay phản ánh bất kỳ cá nhân, tổ chức, ngôi trường hoặc quốc gia nào ngoài đời thực.</p></div>
+   <div class="card r" style="--i:4"><div class="n">3</div><h3>Tính đa chiều của nội dung</h3><p>Các lập luận, lời khai và chứng cứ được đưa ra nhằm thể hiện những góc nhìn khác nhau về vụ việc, không đại diện cho quan điểm hay lập trường của Ban Tổ chức.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 Các bên -->
+<section class="s flips">
+ <div class="bg court dim"><img src="a/fb.jpg" alt=""></div>
+ <style>
+ .c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+ .eye{width:64px;height:40px;margin-bottom:26px}
+ .card.jury{background:linear-gradient(180deg,rgba(210,120,255,.22),rgba(90,60,200,.14));border-color:rgba(240,170,255,.55);box-shadow:0 0 70px rgba(200,110,255,.28),0 30px 70px rgba(2,4,25,.5)}
+ .card.jury h3{color:#ffd9ff}
+ .s.on .eye .iris{animation:look 9s ease-in-out infinite}
+ @keyframes look{0%,40%,100%{transform:translateX(0)}50%,60%{transform:translateX(-5px)}75%,85%{transform:translateX(5px)}}
+
+ .fc{height:600px;perspective:2000px}
+ .fi{position:relative;height:100%;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.6,-.15,.25,1.15)}
+ .fc.open .fi{transform:rotateY(180deg)}
+ .fa,.bkf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+ .fa{transform:rotateY(180deg)}
+ .bkf{border-radius:6px;overflow:hidden;border:1px solid rgba(170,190,255,.32);background:radial-gradient(ellipse 90% 60% at 50% 62%,rgba(70,100,255,.45),rgba(20,24,110,.2) 60%,transparent),linear-gradient(180deg,#141a78,#080b3a);box-shadow:0 30px 70px rgba(2,4,25,.55),inset 0 0 0 10px rgba(5,8,38,.35),inset 0 0 0 11px rgba(170,190,255,.18)}
+ .bkf::after{content:"THE ADMISSION";position:absolute;left:0;right:0;bottom:34px;text-align:center;font:500 18px/1 var(--serif);letter-spacing:.2em;color:rgba(210,200,255,.55)}
+ .pend{position:absolute;left:50%;top:0;width:220px;margin-left:-110px;transform-origin:50% 0}
+ .pend i{display:block;width:1px;height:170px;margin:0 auto;background:linear-gradient(180deg,rgba(190,210,255,.15),rgba(190,210,255,.7))}
+ .pend b{position:relative;display:grid;place-items:center;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(235,248,255,.95),rgba(150,210,255,.85) 30%,rgba(60,120,255,.75) 62%,rgba(40,60,200,.6) 75%,rgba(40,60,200,0) 77%);box-shadow:0 0 70px rgba(110,170,255,.45)}
+ .pend b::after{content:"";position:absolute;left:28%;top:16%;width:30%;height:12%;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-25deg)}
+ .pend svg{width:150px;height:94px;overflow:visible}
+ .pend .lid{transform-origin:75px 47px}
+ .pend .ir{transform-origin:75px 47px}
+ .s.on .pend{animation:swing 4.6s ease-in-out infinite alternate;animation-delay:var(--sd)}
+ @keyframes swing{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+ .s.on .pend .ir{animation:gaze 4.6s ease-in-out infinite alternate;animation-delay:var(--sd)}
+ @keyframes gaze{from{transform:translateX(12px)}to{transform:translateX(-12px)}}
+ .s.on .pend .lid{animation:blink 6s ease-in-out infinite;animation-delay:var(--bd)}
+ @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+ .shad{position:absolute;left:50%;top:470px;width:160px;height:18px;margin-left:-80px;border-radius:50%;background:radial-gradient(rgba(5,8,38,.75),transparent 70%)}
+ .s.on .shad{animation:shad 4.6s ease-in-out infinite alternate;animation-delay:var(--sd)}
+ @keyframes shad{from{transform:translateX(-40px) scaleX(.85)}50%{transform:none}to{transform:translateX(40px) scaleX(.85)}}
+ .fc .flash{position:absolute;inset:0;border-radius:6px;pointer-events:none;opacity:0;background:linear-gradient(110deg,transparent 30%,rgba(230,200,255,.55) 50%,transparent 70%);transform:rotateY(180deg)}
+ .fc.open .flash{animation:flash 1.2s ease .7s both}
+ @keyframes flash{0%{opacity:0;background-position:-300px 0}40%{opacity:1}100%{opacity:0}}
+ .flips .hint4{position:absolute;left:0;right:0;bottom:90px;text-align:center;font:400 20px/1 var(--sans);color:var(--soft);opacity:.8;transition:opacity .5s}
+ .flips.done4 .hint4{opacity:0}
+ </style>
+ <div class="ct">
+  <div class="h2b"><h2 class="t r" data-t="GIỚI THIỆU CÁC BÊN THAM GIA">GIỚI THIỆU CÁC BÊN THAM GIA</h2></div>
+  <div class="cols c4">
+   <div class="fc r" style="--i:2"><div class="fi"><div class="bkf"></div><div class="card fa"><svg class="eye" viewBox="0 0 64 40"><path d="M2 20Q32-8 62 20Q32 48 2 20Z" fill="none" stroke="#9fe4ff" stroke-width="2"/><g class="iris"><circle cx="32" cy="20" r="10" fill="#2a45ff"/><circle cx="32" cy="20" r="5" fill="#050826"/></g></svg><h3>Thẩm phán chủ tọa</h3><p>Người điều hành phiên xét xử.</p></div></div></div>
+   <div class="fc r" style="--i:3"><div class="fi"><div class="bkf"></div><div class="card fa"><svg class="eye" viewBox="0 0 64 40"><path d="M2 20Q32-8 62 20Q32 48 2 20Z" fill="none" stroke="#9fe4ff" stroke-width="2"/><g class="iris"><circle cx="32" cy="20" r="10" fill="#2a45ff"/><circle cx="32" cy="20" r="5" fill="#050826"/></g></svg><h3>Phía Nguyên đơn</h3><p>Gồm đại diện Ban Tuyển sinh Đại học Vạn Lâm, luật sư nhà trường và Thảo, người đứng ra tố cáo vụ việc.</p></div></div></div>
+   <div class="fc r" style="--i:4"><div class="fi"><div class="bkf"></div><div class="card fa"><svg class="eye" viewBox="0 0 64 40"><path d="M2 20Q32-8 62 20Q32 48 2 20Z" fill="none" stroke="#9fe4ff" stroke-width="2"/><g class="iris"><circle cx="32" cy="20" r="10" fill="#2a45ff"/><circle cx="32" cy="20" r="5" fill="#050826"/></g></svg><h3>Phía Bị đơn</h3><p>Gồm Hoàng Mỹ Linh, luật sư bào chữa cùng bố mẹ của Linh.</p></div></div></div>
+   <div class="fc r" style="--i:5"><div class="fi"><div class="bkf"></div><div class="card jury fa"><svg class="eye" viewBox="0 0 64 40"><path d="M2 20Q32-8 62 20Q32 48 2 20Z" fill="none" stroke="#f2a6ff" stroke-width="2"/><g class="iris"><circle cx="32" cy="20" r="10" fill="#7a4dff"/><circle cx="32" cy="20" r="5" fill="#050826"/></g></svg><h3>Hội đồng Bồi thẩm đoàn</h3><p>Chính là toàn thể quý vị khán giả. Qua từng bằng chứng được công bố, quý vị sẽ đưa ra nhận định của mình và trực tiếp quyết định phán quyết cuối cùng dành cho Linh.</p></div></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 Bộ luật (4 slides) -->
+<style>
+.lw mark{color:#fff;font-weight:500;padding:0 .12em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(90deg,rgba(242,120,230,.55),rgba(200,110,255,.45)) no-repeat 0 85%/0% 100%}
+.s.on .lw mark{animation:mk .9s cubic-bezier(.6,0,.2,1) both;animation-delay:calc(1.6s + var(--m)*.6s)}
+@keyframes mk{to{background-size:100% 100%}}
+.solid{background:#0a1466}
+.lw{display:grid!important;grid-template-columns:minmax(0,1fr) 680px;gap:90px;align-items:center}
+.lk{font:500 30px/1 var(--serif);letter-spacing:.06em;color:var(--pink)}
+.ld{display:flex;align-items:flex-end;gap:22px;margin:34px 0 26px}
+.ld span{font:400 34px/1 var(--mono);color:var(--cyan);padding-bottom:34px}
+.ld b{font:500 260px/.78 var(--serif);background:linear-gradient(180deg,#fff 15%,#f0c6ff 60%,#d98cf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lw h3{margin:0 0 26px;font:500 58px/1.15 var(--serif);color:#fff}
+.lw p{font:400 31px/1.6 var(--sans);color:#dfe4ff;max-width:900px}
+.lv svg{width:680px;height:680px;overflow:visible}
+.lv *{transform-box:view-box}
+.s.on .bm{animation:tilt 4.2s cubic-bezier(.3,0,.3,1) .7s both,idle 5s ease-in-out 4.9s infinite alternate}
+.bm{transform-origin:340px 189px}.pn1{transform-origin:110px 189px}.pn2{transform-origin:570px 189px}
+.s.on .pn1,.s.on .pn2{animation:untilt 4.2s cubic-bezier(.3,0,.3,1) .7s both,unidle 5s ease-in-out 4.9s infinite alternate}
+@keyframes tilt{0%{transform:rotate(16deg)}22%{transform:rotate(-11deg)}42%{transform:rotate(7deg)}60%{transform:rotate(-4deg)}76%{transform:rotate(2deg)}90%,100%{transform:rotate(0)}}
+@keyframes untilt{0%{transform:rotate(-16deg)}22%{transform:rotate(11deg)}42%{transform:rotate(-7deg)}60%{transform:rotate(4deg)}76%{transform:rotate(-2deg)}90%,100%{transform:rotate(0)}}
+@keyframes idle{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+@keyframes unidle{from{transform:rotate(1.5deg)}to{transform:rotate(-1.5deg)}}
+.tl{stroke-dasharray:1;stroke-dashoffset:1}.s.on .tl{animation:draw 3s cubic-bezier(.5,0,.3,1) .6s both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.nd{opacity:0}.s.on .nd{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(.7s + var(--k)*.5s)}
+@keyframes pop{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+.sp.a{fill:#9fe4ff}.sp.b{fill:#f2a6ff}.sp{opacity:.25}
+.s.on .sp.a{animation:talk 2.4s ease-in-out infinite;animation-delay:calc(4s + var(--k)*.2s)}.s.on .sp.b{animation:talk 2.4s ease-in-out infinite;animation-delay:calc(5.2s + var(--k)*.2s)}
+@keyframes talk{0%,100%{opacity:.25}20%,45%{opacity:1}65%{opacity:.25}}
+.pl{opacity:0}.s.on .pl{animation:travel 5.4s cubic-bezier(.6,0,.4,1) 4s infinite}
+@keyframes travel{0%{opacity:0;transform:translateY(0)}8%{opacity:.9}88%{opacity:.9;transform:translateY(540px)}100%{opacity:0;transform:translateY(540px)}}
+.rg{stroke-dasharray:1;stroke-dashoffset:1}.s.on .rg{animation:draw 6s linear 1s infinite}
+.sl{opacity:0}.s.on .sl{animation:drop 6s cubic-bezier(.5,0,.75,.6) infinite;animation-delay:calc(1s + var(--k)*1s)}
+@keyframes drop{0%{opacity:0;transform:translateY(-60px)}6%{opacity:1;transform:translateY(0)}26%{opacity:1;transform:translateY(372px)}27%,100%{opacity:0;transform:translateY(372px)}}
+.s.on .slg{animation:slg 1s ease-out 1.25s infinite}@keyframes slg{0%{opacity:.9}60%,100%{opacity:0}}
+.gv{transform-origin:395px 0px}
+.s.on .gv{animation:gav 3.4s cubic-bezier(.45,0,.55,1) .8s infinite}
+@keyframes gav{0%{transform:rotate(0)}38%{transform:rotate(34deg)}56%{transform:rotate(38deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}64%{transform:rotate(-1.5deg)}69%{transform:rotate(1.5deg)}74%,100%{transform:rotate(0)}}
+.rp{opacity:0;transform-origin:300px 520px}.s.on .rp{animation:rip 3.4s ease-out .8s infinite}.s.on .r2{animation-delay:.95s}
+@keyframes rip{0%,63%{opacity:0;transform:scale(1)}64%{opacity:.9;transform:scale(1)}95%,100%{opacity:0;transform:scale(1.7)}}
+.spk{opacity:0}.s.on .spk{animation:spk 3.4s ease-out .8s infinite}
+@keyframes spk{0%,63%{opacity:0}65%{opacity:1}80%,100%{opacity:0}}
+.s.on .blk{animation:shk 3.4s ease-out .8s infinite}
+@keyframes shk{0%,63%,74%,100%{transform:none}65%{transform:translateY(5px)}69%{transform:translateY(-2px)}}
+</style>
+<section class="s">
+ <div class="bg solid"></div>
+ <div class="ct lw"><div><div class="lk r">GIỚI THIỆU BỘ LUẬT</div><div class="ld r" style="--i:1"><span>Điều</span><b>1</b></div><h3 class="r" style="--i:2">Về quyền lực của Bồi thẩm đoàn</h3><p class="r" style="--i:3">Mọi khán giả có mặt tại khán phòng đều là <mark style="--m:0">thành viên hợp pháp của Hội đồng Bồi thẩm đoàn</mark>. Phán quyết của phiên tòa <mark style="--m:1">không dựa trên cảm tính</mark>, mà dựa trên <mark style="--m:2">sự công tâm và tính thuyết phục của các bằng chứng</mark> được đưa ra tại tòa.</p></div><div class="lv r" style="--i:1"><svg viewBox="0 0 680 680"><defs><linearGradient id="gm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset=".55" stop-color="#5b46e0"/><stop offset="1" stop-color="#2e2598"/></linearGradient><radialGradient id="go1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3f63ff" stop-opacity=".55"/><stop offset="1" stop-color="#3f63ff" stop-opacity="0"/></radialGradient><radialGradient id="ob1" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#eef8ff"/><stop offset=".45" stop-color="#8fd0ff"/><stop offset="1" stop-color="#2f55e8"/></radialGradient></defs><circle cx="340" cy="330" r="300" fill="url(#go1)"/>
+<ellipse cx="340" cy="600" rx="150" ry="24" fill="url(#gm1)"/><rect x="295" y="548" width="90" height="52" rx="10" fill="url(#gm1)"/>
+<rect x="329" y="180" width="22" height="380" rx="8" fill="url(#gm1)"/>
+<g class="bm"><rect x="100" y="182" width="480" height="14" rx="7" fill="url(#gm1)"/><circle cx="110" cy="189" r="11" fill="#b9adff"/><circle cx="570" cy="189" r="11" fill="#b9adff"/>
+<g class="pn1"><path d="M110 189L45 395M110 189L175 395" stroke="#b9c8ff" stroke-width="2" fill="none"/><path d="M30 395Q110 470 190 395Z" fill="url(#gm1)"/><path d="M30 395H190" stroke="#d9d0ff" stroke-width="2"/></g>
+<g class="pn2"><path d="M570 189L505 395M570 189L635 395" stroke="#b9c8ff" stroke-width="2" fill="none"/><path d="M490 395Q570 470 650 395Z" fill="url(#gm1)"/><path d="M490 395H650" stroke="#d9d0ff" stroke-width="2"/></g></g>
+<circle cx="340" cy="140" r="52" fill="url(#ob1)"/><g transform="translate(340 140) scale(1.15)"><path d="M-30 0Q0-26 30 0Q0 26-30 0Z" fill="#f4f8ff" stroke="#2a2f9a" stroke-width="2"/><circle r="11" fill="#2a45ff"/><circle r="5.5" fill="#050826"/></g></svg></div></div>
+</section>
+
+<section class="s">
+ <div class="bg solid"></div>
+ <div class="ct lw"><div><div class="lk r">GIỚI THIỆU BỘ LUẬT</div><div class="ld r" style="--i:1"><span>Điều</span><b>2</b></div><h3 class="r" style="--i:2">Về trình tự công bố và tranh luận chứng cứ</h3><p class="r" style="--i:3">Phiên tòa gồm <mark style="--m:0">6 chặng chứng cứ, từ Chặng 0 đến Chặng 5</mark>. Tại mỗi chặng, hai bên <mark style="--m:1">lần lượt trình bày và phản biện</mark> trong phạm vi chứng cứ được công bố, <mark style="--m:2">không ngắt lời hoặc làm gián đoạn</mark> bên còn lại.</p></div><div class="lv r" style="--i:1"><svg viewBox="0 0 680 680"><defs><linearGradient id="gm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset=".55" stop-color="#5b46e0"/><stop offset="1" stop-color="#2e2598"/></linearGradient><radialGradient id="go2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3f63ff" stop-opacity=".55"/><stop offset="1" stop-color="#3f63ff" stop-opacity="0"/></radialGradient><radialGradient id="ob2" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#eef8ff"/><stop offset=".45" stop-color="#8fd0ff"/><stop offset="1" stop-color="#2f55e8"/></radialGradient></defs><circle cx="300" cy="340" r="320" fill="url(#go2)"/>
+<path class="tl" d="M170 70V610" stroke="#9fe4ff" stroke-width="3" pathLength="1" fill="none"/><g class="nd" style="--k:0"><circle cx="170" cy="70" r="24" fill="#0a1466" stroke="#9fe4ff" stroke-width="3"/><circle cx="170" cy="70" r="9" fill="#9fe4ff"/><text x="232" y="82" font-family="Noto Serif Display,Georgia,serif" font-size="38" fill="#fff">Chặng 0</text><rect class="sp a" x="430" y="60" width="70" height="20" rx="10"/><rect class="sp b" x="512" y="60" width="70" height="20" rx="10"/></g><g class="nd" style="--k:1"><circle cx="170" cy="178" r="24" fill="#0a1466" stroke="#9fe4ff" stroke-width="3"/><circle cx="170" cy="178" r="9" fill="#9fe4ff"/><text x="232" y="190" font-family="Noto Serif Display,Georgia,serif" font-size="38" fill="#fff">Chặng 1</text><rect class="sp a" x="430" y="168" width="70" height="20" rx="10"/><rect class="sp b" x="512" y="168" width="70" height="20" rx="10"/></g><g class="nd" style="--k:2"><circle cx="170" cy="286" r="24" fill="#0a1466" stroke="#9fe4ff" stroke-width="3"/><circle cx="170" cy="286" r="9" fill="#9fe4ff"/><text x="232" y="298" font-family="Noto Serif Display,Georgia,serif" font-size="38" fill="#fff">Chặng 2</text><rect class="sp a" x="430" y="276" width="70" height="20" rx="10"/><rect class="sp b" x="512" y="276" width="70" height="20" rx="10"/></g><g class="nd" style="--k:3"><circle cx="170" cy="394" r="24" fill="#0a1466" stroke="#9fe4ff" stroke-width="3"/><circle cx="170" cy="394" r="9" fill="#9fe4ff"/><text x="232" y="406" font-family="Noto Serif Display,Georgia,serif" font-size="38" fill="#fff">Chặng 3</text><rect class="sp a" x="430" y="384" width="70" height="20" rx="10"/><rect class="sp b" x="512" y="384" width="70" height="20" rx="10"/></g><g class="nd" style="--k:4"><circle cx="170" cy="502" r="24" fill="#0a1466" stroke="#9fe4ff" stroke-width="3"/><circle cx="170" cy="502" r="9" fill="#9fe4ff"/><text x="232" y="514" font-family="Noto Serif Display,Georgia,serif" font-size="38" fill="#fff">Chặng 4</text><rect class="sp a" x="430" y="492" width="70" height="20" rx="10"/><rect class="sp b" x="512" y="492" width="70" height="20" rx="10"/></g><g class="nd" style="--k:5"><circle cx="170" cy="610" r="24" fill="#0a1466" stroke="#9fe4ff" stroke-width="3"/><circle cx="170" cy="610" r="9" fill="#f2a6ff"/><text x="232" y="622" font-family="Noto Serif Display,Georgia,serif" font-size="38" fill="#fff">Chặng 5</text><rect class="sp a" x="430" y="600" width="70" height="20" rx="10"/><rect class="sp b" x="512" y="600" width="70" height="20" rx="10"/></g>
+<circle class="pl" cx="170" cy="70" r="14" fill="#fff"/></svg></div></div>
+</section>
+
+<section class="s">
+ <div class="bg solid"></div>
+ <div class="ct lw"><div><div class="lk r">GIỚI THIỆU BỘ LUẬT</div><div class="ld r" style="--i:1"><span>Điều</span><b>3</b></div><h3 class="r" style="--i:2">Về thủ tục biểu quyết và phán quyết</h3><p class="r" style="--i:3">Sau mỗi chặng, Hội đồng Bồi thẩm đoàn có <mark style="--m:0">1 phút để bỏ phiếu</mark> trên hệ thống. Sau khi xem xét toàn bộ 6 chặng chứng cứ, Hội đồng sẽ tiến hành <mark style="--m:1">biểu quyết lần cuối</mark> để <mark style="--m:2">quyết định phán quyết dành cho Hoàng Mỹ Linh</mark>.</p></div><div class="lv r" style="--i:1"><svg viewBox="0 0 680 680"><defs><linearGradient id="gm3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset=".55" stop-color="#5b46e0"/><stop offset="1" stop-color="#2e2598"/></linearGradient><radialGradient id="go3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3f63ff" stop-opacity=".55"/><stop offset="1" stop-color="#3f63ff" stop-opacity="0"/></radialGradient><radialGradient id="ob3" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#eef8ff"/><stop offset=".45" stop-color="#8fd0ff"/><stop offset="1" stop-color="#2f55e8"/></radialGradient></defs><circle cx="360" cy="420" r="300" fill="url(#go3)"/>
+<g transform="translate(130 150)"><circle r="78" fill="none" stroke="rgba(180,200,255,.2)" stroke-width="8"/><circle class="rg" r="78" fill="none" stroke="#f2a6ff" stroke-width="8" stroke-linecap="round" pathLength="1" transform="rotate(-90)"/><text y="12" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-size="34" fill="#fff">1 phút</text></g>
+<path d="M180 420L230 360H560L510 420Z" fill="#7d6af5"/><path d="M510 420L560 360V570L510 630Z" fill="#2e2598"/><rect x="180" y="420" width="330" height="210" rx="4" fill="url(#gm3)"/>
+<path d="M305 392H455" stroke="#0a0d40" stroke-width="12" stroke-linecap="round"/>
+<defs><clipPath id="slotc"><rect x="0" y="-200" width="680" height="592"/></clipPath></defs><g clip-path="url(#slotc)"><g class="sl" style="--k:0"><rect x="325" y="40" width="110" height="72" rx="4" fill="#eef1ff"/><path d="M342 60H418M342 76H402" stroke="#9aa3d8" stroke-width="5" stroke-linecap="round"/><text x="380" y="104" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="#2a45ff">CÓ</text></g><g class="sl" style="--k:1"><rect x="325" y="40" width="110" height="72" rx="4" fill="#eef1ff"/><path d="M342 60H418M342 76H402" stroke="#9aa3d8" stroke-width="5" stroke-linecap="round"/><text x="380" y="104" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="#b04ad8">KHÔNG</text></g><g class="sl" style="--k:2"><rect x="325" y="40" width="110" height="72" rx="4" fill="#eef1ff"/><path d="M342 60H418M342 76H402" stroke="#9aa3d8" stroke-width="5" stroke-linecap="round"/><text x="380" y="104" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="#2a45ff">CÓ</text></g><g class="sl" style="--k:3"><rect x="325" y="40" width="110" height="72" rx="4" fill="#eef1ff"/><path d="M342 60H418M342 76H402" stroke="#9aa3d8" stroke-width="5" stroke-linecap="round"/><text x="380" y="104" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="#b04ad8">KHÔNG</text></g><g class="sl" style="--k:4"><rect x="325" y="40" width="110" height="72" rx="4" fill="#eef1ff"/><path d="M342 60H418M342 76H402" stroke="#9aa3d8" stroke-width="5" stroke-linecap="round"/><text x="380" y="104" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="#2a45ff">CÓ</text></g><g class="sl" style="--k:5"><rect x="325" y="40" width="110" height="72" rx="4" fill="#eef1ff"/><path d="M342 60H418M342 76H402" stroke="#9aa3d8" stroke-width="5" stroke-linecap="round"/><text x="380" y="104" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="#b04ad8">KHÔNG</text></g>
+</g><path class="slg" d="M305 392H455" stroke="#9fe4ff" stroke-width="4" stroke-linecap="round" opacity="0"/><g opacity=".9"><g transform="translate(345 525) scale(1.5)"><path d="M-30 0Q0-26 30 0Q0 26-30 0Z" fill="#f4f8ff" stroke="#2a2f9a" stroke-width="2"/><circle r="11" fill="#2a45ff"/><circle r="5.5" fill="#050826"/></g></g></svg></div></div>
+</section>
+
+<section class="s">
+ <div class="bg solid"></div>
+ <div class="ct lw"><div><div class="lk r">GIỚI THIỆU BỘ LUẬT</div><div class="ld r" style="--i:1"><span>Điều</span><b>4</b></div><h3 class="r" style="--i:2">Về nội quy phiên tòa</h3><p class="r" style="--i:3">Đề nghị tất cả những người có mặt <mark style="--m:0">giữ trật tự</mark>, <mark style="--m:1">tôn trọng quyền trình bày của các bên</mark> và <mark style="--m:2">không tiết lộ những tình tiết chưa được công bố</mark> trong thời gian xét xử.</p></div><div class="lv r" style="--i:1"><svg viewBox="0 0 680 680"><defs><linearGradient id="gm4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset=".55" stop-color="#5b46e0"/><stop offset="1" stop-color="#2e2598"/></linearGradient><radialGradient id="go4" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3f63ff" stop-opacity=".55"/><stop offset="1" stop-color="#3f63ff" stop-opacity="0"/></radialGradient><radialGradient id="ob4" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#eef8ff"/><stop offset=".45" stop-color="#8fd0ff"/><stop offset="1" stop-color="#2f55e8"/></radialGradient></defs><circle cx="300" cy="420" r="300" fill="url(#go4)"/>
+<ellipse class="rp" cx="300" cy="520" rx="170" ry="40" fill="none" stroke="#9fe4ff" stroke-width="3"/><ellipse class="rp r2" cx="300" cy="520" rx="170" ry="40" fill="none" stroke="#f2a6ff" stroke-width="2"/>
+<g class="blk"><path d="M130 520V570A170 40 0 0 0 470 570V520Z" fill="#2e2598"/><ellipse cx="300" cy="520" rx="170" ry="40" fill="url(#gm4)"/><ellipse cx="300" cy="520" rx="120" ry="26" fill="none" stroke="rgba(220,210,255,.4)" stroke-width="2"/></g>
+<g transform="translate(300 418) rotate(-10)"><g class="gv">
+<rect x="30" y="-13" width="360" height="26" rx="13" fill="url(#gm4)"/><rect x="330" y="-16" width="70" height="32" rx="16" fill="#7d6af5"/>
+<rect x="-62" y="-92" width="124" height="184" rx="22" fill="url(#gm4)"/><rect x="-62" y="-60" width="124" height="16" fill="#b9adff" opacity=".7"/><rect x="-62" y="44" width="124" height="16" fill="#b9adff" opacity=".7"/>
+<rect x="-70" y="-100" width="140" height="22" rx="11" fill="#9b8cff"/><rect x="-70" y="78" width="140" height="22" rx="11" fill="#9b8cff"/></g></g>
+<g class="spk" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M110 470l-40-30M100 520h-50M490 470l40-30M500 520h50"/></g></svg></div></div>
+</section>
+
+<!-- 6 Tuyên thệ -->
+<section class="s">
+ <div class="bg ig"><div class="igw"><img src="a/ig-base.jpg" alt=""><div class="bm2"><i class="cone"></i><i class="pool"></i></div><i class="lid" style="left:43.000%;top:22.293%;width:14.000%;height:8.107%;--a:#86dbf8;--b:#5aa6fb;--d:5.2s;--dl:2.4s"></i><i class="lid" style="left:54.667%;top:35.627%;width:5.133%;height:3.147%;--a:#8fd8f3;--b:#6bbdf7;--d:6.4s;--dl:3.1s"></i><i class="lid" style="left:40.000%;top:38.827%;width:9.133%;height:5.600%;--a:#a8f2fc;--b:#6ec8fa;--d:7.3s;--dl:4.6s"></i><img class="gav" src="a/gavel.png" alt="" style="left:70.867%;top:31.413%;width:29.400%"><i class="imp" style="left:79.000%;top:50.933%"></i><i class="imp i2" style="left:79.000%;top:50.933%"></i></div></div>
+ <style>
+ .oath{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:140px;text-align:center}
+ .oath .t{font-size:84px;margin-bottom:46px}
+ .oq{max-width:1480px;font:italic 400 56px/1.35 var(--serif);color:#fff;text-shadow:0 2px 30px rgba(5,8,38,.9)}
+ .oq::before,.oq::after{font-style:normal;color:var(--pink)}
+ .oq::before{content:"“"}.oq::after{content:"”"}
+ .hand{width:220px;height:1px;margin:0 auto 40px;background:linear-gradient(90deg,transparent,var(--pink),transparent)}
+ </style>
+ <div class="ct oath">
+  <h2 class="t r" data-t="LỜI TUYÊN THỆ">LỜI TUYÊN THỆ</h2>
+  <div class="hand r" style="--i:1"></div>
+  <p class="oq r" style="--i:3">Chúng tôi xin tuyên thệ sẽ lắng nghe công tâm, xem xét mọi bằng chứng và đưa ra phán quyết dựa trên sự thật và lẽ phải.</p>
+ </div>
+</section>
+
+<style>
+/* evidence */
+.evd{position:absolute;inset:120px 120px 100px;display:flex;align-items:center;justify-content:center;gap:70px}
+.doc{position:relative;margin:0;cursor:zoom-in;line-height:0;box-shadow:0 0 0 1px rgba(190,210,255,.45),0 0 70px rgba(90,120,255,.4),0 40px 90px rgba(0,0,20,.75);overflow:hidden;border-radius:3px}
+.doc img{display:block;max-height:850px;max-width:1640px}
+.two .doc img{max-width:780px}
+.doc::after{content:"";position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(180deg,rgba(140,190,255,0),rgba(140,200,255,.32),rgba(140,190,255,0));transform:translateY(-110%);pointer-events:none}
+.s.on .doc{animation:place 1.3s var(--e) both;animation-delay:calc(var(--i,0)*180ms + 300ms)}
+.s.on .doc::after{animation:scan 2.2s ease-in-out both;animation-delay:calc(var(--i,0)*180ms + 1.3s)}
+@keyframes place{from{opacity:0;transform:translateY(60px) rotate(-1.6deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes scan{to{transform:translateY(520%)}}
+.tag{position:absolute;left:72px;bottom:80px;font:500 24px/1 var(--serif);letter-spacing:.04em;color:var(--soft)}
+.withtitle{gap:90px}
+.withtitle .t{font-size:72px;max-width:760px;text-align:left}
+video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
+</style>
+
+<style>
+/* dossier: folder opens, letter unfolds, click zooms highlights */
+.dos{position:absolute;left:50%;top:550px;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2)}
+.zm{position:absolute;inset:0;transform-origin:50% 50%;transition:transform 1.15s cubic-bezier(.65,0,.25,1)}
+.fold{position:absolute;left:calc(50% - 360px);top:calc(50% - 220px);width:720px;height:440px;opacity:0;pointer-events:none}
+.fold .fb{position:absolute;inset:0;border-radius:4px 10px 6px 6px;background:linear-gradient(180deg,#3a2fb8,#1c1a78);box-shadow:0 40px 90px rgba(0,0,20,.7),inset 0 1px 0 rgba(200,190,255,.4)}
+.fold .fb::before{content:"";position:absolute;left:0;top:-34px;width:240px;height:40px;border-radius:8px 8px 0 0;background:#3a2fb8;box-shadow:inset 0 1px 0 rgba(200,190,255,.4)}
+.fold .ff{position:absolute;inset:0;border-radius:4px 4px 6px 6px;background:linear-gradient(170deg,#6a55f0,#3a2cc0 60%,#2b2296);transform-origin:50% 100%;box-shadow:inset 0 1px 0 rgba(230,220,255,.5),0 20px 50px rgba(0,0,20,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backface-visibility:hidden}
+.fold .ff b{font:500 54px/1 var(--serif);letter-spacing:.08em;color:#f3e6ff;text-shadow:0 0 24px rgba(230,150,255,.6)}
+.fold .ff span{font:400 22px/1 var(--serif);letter-spacing:.1em;color:#c9c3ff}
+.fold .ff i{position:absolute;left:40px;right:40px;bottom:40px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,190,255,.7),transparent)}
+.paper{position:absolute;inset:0;perspective:2200px}
+.pn{position:absolute;left:0;width:100%;height:33.334%;transform-style:preserve-3d}
+.pn>u,.pn>em{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pn>u{background-image:var(--src);background-size:var(--w) var(--h);background-repeat:no-repeat}
+.pn>em{transform:rotateX(180deg);background:linear-gradient(180deg,#dfe3f3,#c9cfe8)}
+.p1{top:0;transform-origin:50% 100%;transform:rotateX(-180deg)}.p1>u{background-position:0 0}
+.p2{top:33.333%}.p2>u{background-position:0 calc(var(--h)/-3)}
+.p3{top:66.666%;transform-origin:50% 0;transform:rotateX(180deg)}.p3>u{background-position:0 calc(var(--h)*-2/3)}
+.p2::after,.p3::after{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:linear-gradient(180deg,rgba(40,50,120,.18),transparent);pointer-events:none}
+.paper::before{content:"";position:absolute;left:0;right:0;top:33.333%;height:33.334%;box-shadow:0 0 0 1px rgba(190,210,255,.45),0 0 70px rgba(90,120,255,.4),0 40px 90px rgba(0,0,20,.75)}
+.sheetglow{position:absolute;inset:0;opacity:0;box-shadow:0 0 0 1px rgba(190,210,255,.45),0 0 70px rgba(90,120,255,.4),0 40px 90px rgba(0,0,20,.75);pointer-events:none}
+.hl{position:absolute;opacity:0;border-radius:3px;box-shadow:0 0 0 2px rgba(255,170,240,.9),0 0 24px rgba(240,130,255,.7),0 0 0 4000px rgba(5,8,38,.55);transition:opacity .6s,left 1.15s cubic-bezier(.65,0,.25,1),top 1.15s cubic-bezier(.65,0,.25,1),width 1.15s cubic-bezier(.65,0,.25,1),height 1.15s cubic-bezier(.65,0,.25,1);pointer-events:none}
+.zs.z1 .hl{opacity:1}
+.zs .hint,.pz .hint{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);font:400 20px/1 var(--sans);color:var(--soft);opacity:0}
+.s.on .hint{animation:hint 1s ease var(--hd,4.6s) both}
+@keyframes hint{to{opacity:.8}}
+.zs.z1 .hint,.zs.zd .hint{opacity:0!important;transition:opacity .4s}
+.s.on .fold{animation:fold 4.4s cubic-bezier(.55,0,.25,1) .2s both}
+@keyframes fold{0%{opacity:0;transform:translateY(560px)}22%{opacity:1;transform:translateY(150px)}62%{opacity:1;transform:translateY(150px)}88%,100%{opacity:0;transform:translateY(700px)}}
+.s.on .ff{animation:cover 4.4s cubic-bezier(.55,0,.25,1) .2s both}
+@keyframes cover{0%,28%{transform:perspective(1600px) rotateX(0)}46%,100%{transform:perspective(1600px) rotateX(-172deg)}}
+.s.on .paper{animation:pap 4.4s cubic-bezier(.55,0,.25,1) .2s both}
+@keyframes pap{0%{opacity:0;transform:translateY(720px) scale(.9)}21%{opacity:0;transform:translateY(560px) scale(.9)}22%{opacity:1;transform:translateY(160px) scale(.9)}44%{transform:translateY(160px) scale(.9)}66%,100%{opacity:1;transform:none}}
+.s.on .p1{animation:u1 4.4s cubic-bezier(.45,0,.2,1) .2s both}
+@keyframes u1{0%,68%{transform:rotateX(-180deg)}84%,100%{transform:rotateX(0)}}
+.s.on .p3{animation:u3 4.4s cubic-bezier(.45,0,.2,1) .2s both}
+@keyframes u3{0%,80%{transform:rotateX(180deg)}97%,100%{transform:rotateX(0)}}
+.s.on .sheetglow{animation:sg 4.4s ease .2s both}
+@keyframes sg{0%,88%{opacity:0}100%{opacity:1}}
+.paper::before{transition:opacity .4s}.s.on .paper::before{animation:mg 4.4s ease .2s both}
+@keyframes mg{0%,88%{opacity:1}100%{opacity:0}}
+</style>
+<style>
+.pimg{position:absolute;inset:0;box-shadow:0 0 0 1px rgba(190,210,255,.45),0 0 70px rgba(90,120,255,.4),0 40px 90px rgba(0,0,20,.75);border-radius:3px;overflow:hidden}
+.pimg img{display:block;width:100%;height:100%}
+.s.on.plainm .pimg,.s.on.techm .pimg{animation:place 1.3s var(--e) .3s both}
+.mailm .pimg{border-radius:8px}
+.s.on.mailm .pimg{animation:mrev 3.6s cubic-bezier(.5,0,.2,1) .3s both}
+@keyframes mrev{0%,55%{clip-path:inset(var(--ct) 0 var(--cb) 0 round 8px)}82%,100%{clip-path:inset(0 0 0 0 round 8px)}}
+.mail{position:absolute;inset:0;background:#f3f5fc;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(190,210,255,.45),0 0 80px rgba(90,120,255,.45),0 40px 90px rgba(0,0,20,.75);color:#1a1f4a;opacity:0;pointer-events:none}
+.s.on .mail{animation:mopen 3.6s cubic-bezier(.4,0,.2,1) .3s both}
+@keyframes mopen{0%{opacity:0;transform:scale(.94) translateY(30px)}14%{opacity:1;transform:none}64%{opacity:1}82%,100%{opacity:0}}
+.mbar{height:80px;background:#1a2380;color:#fff;display:flex;align-items:center;gap:18px;padding:0 30px}
+.env{width:40px;height:30px;color:#f2a6ff}.mbar strong{font:500 28px/1 var(--serif)}
+.ms{margin-left:auto;width:42%;background:rgba(255,255,255,.14);border-radius:24px;padding:13px 22px;font:400 20px/1 var(--sans);color:rgba(255,255,255,.65)}
+.mbody{display:flex;height:calc(100% - 80px)}
+.mside{width:260px;flex:none;padding:16px 14px 0 0;border-right:1px solid #e1e5f3}
+.mside i{display:block;font:400 20px/1 var(--sans);font-style:normal;color:#4a5080;padding:16px 26px;border-radius:0 26px 26px 0}
+.mside i.on{background:#dfe4ff;color:#1a2380;font-weight:600}
+.mlist{flex:1;padding-top:16px}
+.mr{height:76px;display:grid;grid-template-columns:240px minmax(0,1fr) auto;align-items:center;gap:22px;padding:0 30px;border-bottom:1px solid #e1e5f3;opacity:0}
+.mr b i,.mr span i{display:block;height:14px;border-radius:7px;background:#d5daee}
+.mr.tg b{font:600 23px/1.2 var(--sans)}.mr.tg span{font:500 23px/1.2 var(--sans)}
+.mr em{font:400 16px/1 var(--sans);font-style:normal;background:#e4e7f5;padding:6px 10px;border-radius:4px;color:#4a5080}
+.s.on .mr{animation:rowin .5s ease both;animation-delay:calc(.8s + var(--i)*.09s)}
+.s.on .mr.tg{animation:rowin .5s ease .89s both,rowhl 3.6s ease .3s both}
+@keyframes rowin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes rowhl{0%,50%{background:transparent;opacity:1}55%,100%{background:#dfe5ff;box-shadow:inset 5px 0 0 #2a45ff;opacity:1}}
+.cur{position:absolute;left:0;top:0;width:46px;height:46px;opacity:0}
+.s.on .cur{animation:cur 3.6s cubic-bezier(.5,0,.2,1) .3s both}
+@keyframes cur{0%,22%{opacity:0;transform:translate(var(--sx),var(--sy))}28%{opacity:1;transform:translate(var(--sx),var(--sy))}49%{transform:translate(var(--cx),var(--cy))}53%{transform:translate(var(--cx),var(--cy)) scale(.82)}57%{transform:translate(var(--cx),var(--cy)) scale(1)}64%{opacity:1}74%,100%{opacity:0;transform:translate(var(--cx),var(--cy))}}
+.clk{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid #2a45ff;opacity:0}
+.s.on .clk{animation:clk 3.6s ease-out .3s both}
+@keyframes clk{0%,52%{opacity:0;transform:translate(var(--cx),var(--cy)) scale(.3)}55%{opacity:1}72%,100%{opacity:0;transform:translate(var(--cx),var(--cy)) scale(2)}}
+.techm .pimg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(159,228,255,.07) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(159,228,255,.07) 0 1px,transparent 1px 28px);pointer-events:none}
+.techm .pimg::before{content:"";position:absolute;left:0;right:0;top:0;height:60px;z-index:1;background:linear-gradient(180deg,transparent,rgba(159,228,255,.5),transparent);transform:translateY(-80px);opacity:0}
+.s.on.techm .pimg::before{animation:tscan 1.8s ease-in-out 1s both}
+@keyframes tscan{0%{opacity:1;transform:translateY(-80px)}100%{opacity:1;transform:translateY(900px)}}
+.tf{--c:#f2a6ff;position:absolute;background:linear-gradient(var(--c),var(--c)) 0 0/16px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 16px,linear-gradient(var(--c),var(--c)) 100% 0/16px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 16px,linear-gradient(var(--c),var(--c)) 0 100%/16px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 16px,linear-gradient(var(--c),var(--c)) 100% 100%/16px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 16px;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent),0 0 18px color-mix(in srgb,var(--c) 30%,transparent);transition:opacity .6s;z-index:2}
+.tf.cy{--c:#9fe4ff}
+.tf b{position:absolute;left:-1px;bottom:100%;margin-bottom:5px;white-space:nowrap;font:700 11px/1 var(--mono);letter-spacing:.06em;color:#050826;background:var(--c);padding:4px 6px}
+.tf b::after{content:"";position:absolute;left:0;top:100%;width:1px;height:5px;background:var(--c)}
+.tf::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--c);box-shadow:0 0 8px var(--c);opacity:.7}
+.s.on .tf{animation:tfin .7s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(2.4s + var(--j)*.45s)}
+.s.on .tf::after{animation:tline 2.4s ease-in-out infinite alternate}
+@keyframes tfin{0%{opacity:0;transform:scale(1.5)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes tline{to{top:100%}}
+.zs.z1 .tf{opacity:.25}.zs.z1 .tf.act{opacity:1}
+.tstat{position:absolute;left:12px;top:12px;z-index:3;font:700 11px/1 var(--mono);letter-spacing:.08em;color:#9fe4ff;background:rgba(5,8,38,.7);border:1px solid rgba(159,228,255,.5);padding:6px 8px;opacity:0}
+.s.on .tstat{animation:tst 3.6s ease 1s both}
+@keyframes tst{0%{opacity:0}10%,25%{opacity:1}17%{opacity:.3}70%{opacity:1}100%{opacity:0}}
+.techm .hl{box-shadow:0 0 0 4000px rgba(5,8,38,.55);border-radius:0}
+.ttl{position:absolute;left:900px;right:120px;top:0;bottom:0;display:flex;align-items:center;transition:opacity .6s}
+.ttl .t{font-size:76px}
+.zs.z1 .ttl{opacity:0}
+.cal{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;gap:40px;pointer-events:none;opacity:0;transition:opacity .5s}
+.cal::before{content:"";position:absolute;inset:0;background:rgba(5,8,38,.82);z-index:-1}
+.cal.col{flex-direction:column;gap:22px}
+.cal.on{opacity:1}
+.crop{border-radius:4px;background-repeat:no-repeat;box-shadow:0 0 0 3px rgba(255,170,240,.9),0 0 40px rgba(240,130,255,.55),0 30px 80px rgba(0,0,20,.8)}
+.cal.on .crop{animation:cin .8s var(--e) both;animation-delay:calc(.1s + var(--j)*.25s)}
+@keyframes cin{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
+.ne{font:500 64px/1 var(--serif);font-style:normal;color:#ff8ad8;text-shadow:0 0 24px rgba(255,120,220,.8)}
+.cal.on .ne{animation:cin .6s var(--e) .2s both}
+.ob{position:absolute;border-radius:2px;box-shadow:0 0 0 2px #ff8ad8,0 0 16px rgba(255,120,220,.8);pointer-events:none}
+.pz.z1 .hint,.pz.zd .hint{opacity:0!important}
+</style>
+<style>
+.vz{position:absolute;inset:0}
+.vmain{position:absolute;left:120px;top:110px;width:495px;height:880px;box-shadow:0 0 0 1px rgba(190,210,255,.45),0 0 70px rgba(90,120,255,.4),0 40px 90px rgba(0,0,20,.75);background:#000}
+.vm{display:block;width:100%;height:100%;object-fit:cover}
+.s.on .vmain{animation:place 1.3s var(--e) .3s both}
+.trk{position:absolute;left:0;top:0;border:2px solid #9fe4ff;box-shadow:0 0 16px rgba(159,228,255,.7);pointer-events:none;opacity:0;transition:opacity .6s}
+.trk b{position:absolute;left:-2px;bottom:100%;margin-bottom:4px;white-space:nowrap;font:700 12px/1 var(--mono);color:#050826;background:#9fe4ff;padding:4px 6px}
+.vzs.zon .trk{opacity:1}
+.vzoom{position:absolute;left:660px;top:110px;width:540px;height:880px;overflow:hidden;background:#000;--c:#9fe4ff;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.65,0,.25,1);box-shadow:0 0 70px rgba(90,120,255,.4)}
+.vzoom::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(var(--c),var(--c)) 0 0/34px 3px,linear-gradient(var(--c),var(--c)) 0 0/3px 34px,linear-gradient(var(--c),var(--c)) 100% 0/34px 3px,linear-gradient(var(--c),var(--c)) 100% 0/3px 34px,linear-gradient(var(--c),var(--c)) 0 100%/34px 3px,linear-gradient(var(--c),var(--c)) 0 100%/3px 34px,linear-gradient(var(--c),var(--c)) 100% 100%/34px 3px,linear-gradient(var(--c),var(--c)) 100% 100%/3px 34px,repeating-linear-gradient(0deg,rgba(159,228,255,.06) 0 1px,transparent 1px 4px);background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat}
+.vzs.zon .vzoom{clip-path:inset(0 0 0 0)}
+.vzin{position:absolute;inset:0}
+.vzv{position:absolute;left:0;top:0;width:540px;height:960px;object-fit:cover;transform-origin:0 0;will-change:transform}
+.vscan{position:absolute;left:0;right:0;top:0;height:2px;z-index:2;background:#9fe4ff;box-shadow:0 0 12px #9fe4ff;opacity:.6}
+.s.on .vscan{animation:vsc 3.2s ease-in-out infinite alternate}
+@keyframes vsc{to{transform:translateY(878px)}}
+.vk,.vrec{position:absolute;z-index:3;font:700 15px/1 var(--mono);letter-spacing:.06em;color:#9fe4ff;background:rgba(5,8,38,.72);padding:7px 10px;border:1px solid rgba(159,228,255,.5)}
+.vk{right:16px;bottom:16px}.vk em{font-style:normal;color:#fff}
+.vrec{left:16px;top:16px}
+.s.on .vrec{animation:rec 1.6s steps(2) infinite}
+@keyframes rec{50%{color:#ff8ad8}}
+.vside{position:absolute;left:1270px;right:110px;top:110px;bottom:90px;display:flex;flex-direction:column;justify-content:center}
+.vside .t{font-size:68px}
+.trs{position:relative;margin-top:36px;height:330px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%);display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.trs p{font:400 23px/1.45 var(--sans);color:#cfd6ff;animation:tri .8s var(--e) both}
+.trs p b{font:700 15px/1 var(--mono);color:var(--cyan);margin-right:10px}
+.trs p.old{opacity:.45;transition:opacity .8s}
+@keyframes tri{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.trs:empty{display:none}
+.vhint{margin-top:30px;font:400 20px/1 var(--sans);color:var(--soft);transition:opacity .5s}
+.vzs.zon .vhint{opacity:0}
+</style>
+<style>
+.sps{position:absolute;inset:0}.sph{z-index:1}
+.techm .dos{z-index:2}
+.sph{position:absolute;left:var(--x);top:var(--y);width:400px;height:533px;object-fit:cover;transform:translate(-50%,-50%) rotate(var(--r));box-shadow:0 0 0 8px #e9ecf6,0 30px 80px rgba(0,0,20,.85);transition:left 1s cubic-bezier(.65,0,.25,1),top 1s cubic-bezier(.65,0,.25,1),transform 1s cubic-bezier(.65,0,.25,1),box-shadow .6s}
+.s.on .sph{animation:slam .6s cubic-bezier(.55,0,.6,1) backwards;animation-delay:var(--d)}
+@keyframes slam{0%{opacity:0;transform:translate(-50%,-50%) rotate(calc(var(--r)*5)) scale(1.6)}70%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(.97)}85%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1.01)}100%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}
+.sph.big{left:960px;top:540px;z-index:5;transform:translate(-50%,-50%) rotate(0) scale(1.6);box-shadow:0 0 0 6px #e9ecf6,0 0 0 9px #ff8ad8,0 0 90px rgba(255,120,220,.5)}
+.spdim{position:absolute;inset:0;z-index:4;background:rgba(5,8,38,.86);opacity:0;pointer-events:none;transition:opacity .7s}
+.spf .spdim{opacity:1}
+.s.on.techm .pimg{animation:slam0 .6s cubic-bezier(.55,0,.6,1) .4s backwards}
+@keyframes slam0{0%{opacity:0;transform:scale(1.6) rotate(-6deg)}70%{opacity:1;transform:scale(.97)}85%{transform:scale(1.01)}100%{opacity:1;transform:none}}
+.techm .tf{animation-delay:calc(1.5s + var(--j)*.45s)!important}
+.flash2{position:absolute;inset:0;z-index:8;background:#fff;opacity:0;pointer-events:none}
+.s.on .flash2{animation:fl2 5s linear both}
+@keyframes fl2{0%,17%{opacity:0}18%{opacity:.75}24%{opacity:0}65%{opacity:0}66%{opacity:.6}71%,79%{opacity:0}80%{opacity:.6}85%,93%{opacity:0}94%{opacity:.6}99%,100%{opacity:0}}
+.techm .hint{z-index:6}.spf .hint{opacity:0!important}
+</style>
+<style>
+.ath{position:absolute;left:1440px;top:250px;width:390px;z-index:6;padding:26px 24px 28px;text-align:center;background:linear-gradient(180deg,rgba(30,40,140,.55),rgba(8,12,50,.8));border:1px solid rgba(242,166,255,.5);border-radius:8px;box-shadow:0 0 60px rgba(200,110,255,.3),0 30px 80px rgba(0,0,20,.7);opacity:0;transform:translateX(80px);transition:opacity .7s,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ath.show{opacity:1;transform:none;transition-delay:.5s}
+.ath .run{width:300px;height:330px;display:block;margin:0 auto 14px;overflow:visible}
+.ath b{display:block;font:500 28px/1.2 var(--serif);letter-spacing:.04em;color:#ffd2fb}
+.ath span{display:block;margin-top:10px;font:400 18px/1.4 var(--sans);color:#cfd6ff}
+.run *{transform-box:view-box}
+.lgA,.lgB{transform-origin:152px 184px}.shA,.shB{transform-origin:152px 248px}
+.arA{transform-origin:168px 100px}.arB{transform-origin:164px 100px}.faA{transform-origin:168px 146px}.faB{transform-origin:164px 146px}
+.bod{transform-origin:150px 300px}.pony{transform-origin:160px 56px}
+.s.on .lgA{animation:thA .62s ease-in-out infinite alternate}.s.on .lgB{animation:thA .62s ease-in-out -.62s infinite alternate}
+@keyframes thA{from{transform:rotate(-42deg)}to{transform:rotate(38deg)}}
+.s.on .shA{animation:shA .62s ease-in-out infinite alternate}.s.on .shB{animation:shA .62s ease-in-out -.62s infinite alternate}
+@keyframes shA{from{transform:rotate(25deg)}to{transform:rotate(95deg)}}
+.s.on .arA{animation:arA .62s ease-in-out infinite alternate}.s.on .arB{animation:arA .62s ease-in-out -.62s infinite alternate}
+@keyframes arA{from{transform:rotate(55deg)}to{transform:rotate(-50deg)}}
+.faA,.faB{transform:rotate(-80deg)}
+.s.on .bod{animation:bob .31s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(4deg)}to{transform:translateY(-8px) rotate(4deg)}}
+.s.on .pony{animation:pony .31s ease-in-out infinite alternate}
+@keyframes pony{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+.s.on .spd path{animation:spd .7s linear infinite}.s.on .spd path:nth-child(2){animation-delay:-.25s}.s.on .spd path:nth-child(3){animation-delay:-.5s}
+@keyframes spd{from{transform:translateX(40px);opacity:0}30%{opacity:1}to{transform:translateX(-50px);opacity:0}}
+.s.on .trk2{animation:trk2 .5s linear infinite}@keyframes trk2{to{stroke-dashoffset:24}}
+</style>
+<!-- 7 -->
+<section class="s ev-s zs" data-src="a/ev7-1.jpg" data-iw="794" data-ih="1123" data-z="[[30,234,763,300],[30,347,570,474],[54,986,720,1052]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div></section>
+<!-- 8 -->
+<section class="s ev-s zs" data-swap="1" data-mode="plain" data-src="a/ev8-1.jpg" data-iw="1037" data-ih="1383" data-z="[[35, 545, 1030, 599], [35, 988, 1025, 1053]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div></section>
+
+<style>
+/* vote */
+.vt{position:absolute;left:140px;top:120px;width:900px;height:760px;display:flex;flex-direction:column;justify-content:center}
+.vt .t{font-size:84px;margin-bottom:40px}
+.vq{font:400 42px/1.38 var(--serif);color:#fff}
+.vq b{display:block;font:500 24px/1 var(--sans);letter-spacing:.06em;color:var(--cyan);margin-bottom:22px}
+.vnote{margin-top:22px;font:400 30px/1.4 var(--sans);color:#dfe4ff}
+.yn{display:flex;gap:24px;margin-top:48px}
+.yn span{min-width:200px;padding:20px 36px;text-align:center;font:500 34px/1 var(--serif);border:1px solid rgba(180,200,255,.5);border-radius:4px;background:rgba(60,80,220,.18)}
+.yn span+span{border-color:rgba(240,170,255,.55);background:rgba(170,80,230,.16)}
+.timer{position:absolute;left:1210px;top:220px;width:460px;height:460px;cursor:pointer}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer .tr{fill:none;stroke:rgba(180,200,255,.18);stroke-width:6}
+.timer .tp{fill:none;stroke:url(#tg);stroke-width:6;stroke-linecap:round;stroke-dasharray:1414;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.tclock{position:absolute;left:140px;bottom:96px;display:flex;align-items:baseline;gap:24px}
+.tclock b{display:block;font:700 72px/1 var(--mono);color:#fff;letter-spacing:.02em}
+.tclock span{display:block;font:400 24px/1.3 var(--sans);color:var(--soft)}
+.timer.done .tp{stroke:#ff8ad8}
+.s.on .timer.run{animation:breathe 2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.015)}}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#9fe4ff"/><stop offset="1" stop-color="#f2a6ff"/></linearGradient></defs></svg>
+
+<style>
+.vt{top:100px!important;height:800px!important}
+.vq{font-size:40px!important}
+.vsc{display:block;width:760px;height:297px;margin-top:40px;overflow:visible}
+.vsc *{transform-box:view-box}
+.vb{transform-origin:410px 90px}.vp1{transform-origin:100px 90px}.vp2{transform-origin:720px 90px}
+.s.on .vb{animation:wav 12s ease-in-out infinite}.s.on .vp1,.s.on .vp2{animation:unwav 12s ease-in-out infinite}
+.vsc{cursor:pointer}.vsc.picked .vb,.vsc.picked .vp1,.vsc.picked .vp2{animation:none!important;transition:transform 2s cubic-bezier(.3,1.25,.4,1),opacity .6s}
+.vsc text{transition:fill .5s}.vsc.pky .vp2,.vsc.pkn .vp1{opacity:.4}.vsc.pky .vp1 text,.vsc.pkn .vp2 text{fill:#fff}
+@keyframes wav{0%,100%{transform:rotate(-7deg)}17%{transform:rotate(5deg)}31%{transform:rotate(-3deg)}48%{transform:rotate(8deg)}63%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+@keyframes unwav{0%,100%{transform:rotate(7deg)}17%{transform:rotate(-5deg)}31%{transform:rotate(3deg)}48%{transform:rotate(-8deg)}63%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+.vote-s.run .vb,.vote-s.run .vp1,.vote-s.run .vp2{animation-duration:8s!important}
+.vote-s.urgent .vb,.vote-s.urgent .vp1,.vote-s.urgent .vp2{animation-duration:4s!important}
+.vote-s.tdone .vb,.vote-s.tdone .vp1,.vote-s.tdone .vp2{animation:none!important}
+.timer{left:1215px!important;top:215px!important;width:450px!important;height:450px!important}
+.timer .tr{stroke:rgba(180,200,255,.16);stroke-width:10}
+.timer .tp{stroke-width:10;stroke-dasharray:1395;transition:stroke-dashoffset 1s linear,stroke .4s}
+.tk{stroke:rgba(220,230,255,.85);stroke-width:3;stroke-linecap:round;transition:stroke .3s,opacity .3s}
+.tk.gone{opacity:.15}
+.tclock{left:1215px!important;bottom:auto!important;top:700px;width:450px;display:flex!important;flex-direction:column;align-items:center!important;gap:12px!important;padding:18px 0 16px;background:rgba(5,8,38,.78);border:1px solid rgba(170,190,255,.35);border-radius:6px;box-shadow:0 20px 60px rgba(0,0,20,.6)}
+.tclock b{font-size:104px!important;line-height:.95!important;letter-spacing:.04em!important}
+.tclock span{font-size:21px!important;text-align:center}
+.vote-s.run .tclock b.beat{animation:beat .9s ease-out}
+@keyframes beat{0%{transform:scale(1.07)}100%{transform:none}}
+.vote-s.urgent .tp{stroke:#ff4d7a!important}
+.vote-s.urgent .tclock{border-color:#ff4d7a;box-shadow:0 0 50px rgba(255,77,122,.45)}
+.vote-s.urgent .tclock b{color:#ff6b8f}
+.vote-s.urgent .tclock b.beat{animation:beat2 .9s ease-out}
+@keyframes beat2{0%{transform:scale(1.16)}100%{transform:none}}
+.alarm{position:absolute;inset:0;pointer-events:none;z-index:3;box-shadow:inset 0 0 0 0 rgba(255,60,110,0);opacity:0}
+.vote-s.urgent .alarm{opacity:1;animation:alarm 1s ease-out infinite}
+@keyframes alarm{0%{box-shadow:inset 0 0 160px 30px rgba(255,60,110,.5)}100%{box-shadow:inset 0 0 160px 30px rgba(255,60,110,0)}}
+.vote-s.tdone .tclock b{color:#ff6b8f}
+</style>
+<!-- 9 Vote -->
+<section class="s vote-s"><div class="bg vote"><img src="a/fb.jpg" alt=""></div>
+ <div class="vt"><h2 class="t r" data-t="VOTE BÌNH CHỌN">VOTE BÌNH CHỌN</h2>
+  <p class="vq r" style="--i:2"><b>CÂU HỎI BIỂU QUYẾT</b>Với những chứng cứ vừa được trình bày, Hội đồng có cho rằng bị đơn Hoàng Mỹ Linh cần bị buộc thôi học hay không?</p>
+  <p class="vnote r" style="--i:3">Kính mời quý vị bỏ phiếu Có hoặc Không.</p>
+  <div class="r" style="--i:4"><svg class="vsc" viewBox="0 0 820 320"><defs><linearGradient id="vy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a6cff"/></linearGradient><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2fb"/><stop offset="1" stop-color="#9a3cf0"/></linearGradient><linearGradient id="vmt" x1="0" x2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#4b3bd0"/></linearGradient></defs><ellipse cx="410" cy="302" rx="120" ry="14" fill="url(#vmt)"/><rect x="402" y="70" width="16" height="232" rx="6" fill="url(#vmt)"/><circle cx="410" cy="58" r="24" fill="#8fd0ff"/><path d="M394 58Q410 46 426 58Q410 70 394 58Z" fill="#fff"/><circle cx="410" cy="58" r="5" fill="#1a2380"/><g class="vb"><rect x="90" y="84" width="640" height="12" rx="6" fill="url(#vmt)"/><circle cx="100" cy="90" r="9" fill="#c9bfff"/><circle cx="720" cy="90" r="9" fill="#c9bfff"/><g class="vp1"><path d="M100 90L28 196M100 90L172 196" stroke="#bfe9ff" stroke-width="2"/><path d="M12 196Q100 262 188 196Z" fill="url(#vy)"/><text x="100" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#bff0ff">CÓ</text></g><g class="vp2"><path d="M720 90L648 196M720 90L792 196" stroke="#f6c8ff" stroke-width="2"/><path d="M632 196Q720 262 808 196Z" fill="url(#vn)"/><text x="720" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#ffd2fb">KHÔNG</text></g></g></svg></div></div>
+ <div class="tm"></div></section>
+
+<!-- 10 -->
+<section class="s ev-s pz" data-ne="1" data-p="[[[0, 35, 168, 660, 270], [1, 35, 168, 665, 290]], [[0, 35, 286, 660, 420], [1, 35, 286, 665, 390]], [[0, 35, 795, 660, 910], [1, 35, 678, 665, 795]]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="evd two"><figure class="doc pd"><img src="a/ev10-2.jpg" alt="Chứng cứ"></figure><figure class="doc pd" style="--i:2"><img src="a/ev10-1.jpg" alt="Chứng cứ"></figure></div></section>
+<!-- 11 -->
+<section class="s ev-s zs" data-mode="plain" data-src="a/ev11-1.jpg" data-iw="820" data-ih="1229" data-z="[[40, 540, 775, 630]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div></section>
+<!-- 12 -->
+<section class="s ev-s zs" data-mode="mail" data-from="Consultant" data-subj="Athletic pathway - next steps" data-src="a/ev12-1.jpg" data-iw="1613" data-ih="908" data-z="[[350, 512, 1465, 590], [350, 606, 1465, 684], [350, 700, 940, 778]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div></section>
+<!-- 13 -->
+<section class="s ev-s zs" data-mode="mail" data-from="Hoàng Nguyễn" data-subj="Re: Athletic pathway - next steps" data-src="a/ev13-1.jpg" data-iw="1670" data-ih="941" data-z="[[615, 492, 1368, 548], [615, 581, 1368, 636]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div></section>
+
+<!-- 14 Vote -->
+<section class="s vote-s"><div class="bg vote"><img src="a/fb.jpg" alt=""></div>
+ <div class="vt"><h2 class="t r" data-t="VOTE BÌNH CHỌN">VOTE BÌNH CHỌN</h2>
+  <p class="vq r" style="--i:2">Với những thông tin mà các bạn đã được tiếp cận cho đến thời điểm này, bạn có muốn giữ Linh tiếp tục theo học tại trường không?</p>
+  <div class="r" style="--i:4"><svg class="vsc" viewBox="0 0 820 320"><defs><linearGradient id="vy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a6cff"/></linearGradient><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2fb"/><stop offset="1" stop-color="#9a3cf0"/></linearGradient><linearGradient id="vmt" x1="0" x2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#4b3bd0"/></linearGradient></defs><ellipse cx="410" cy="302" rx="120" ry="14" fill="url(#vmt)"/><rect x="402" y="70" width="16" height="232" rx="6" fill="url(#vmt)"/><circle cx="410" cy="58" r="24" fill="#8fd0ff"/><path d="M394 58Q410 46 426 58Q410 70 394 58Z" fill="#fff"/><circle cx="410" cy="58" r="5" fill="#1a2380"/><g class="vb"><rect x="90" y="84" width="640" height="12" rx="6" fill="url(#vmt)"/><circle cx="100" cy="90" r="9" fill="#c9bfff"/><circle cx="720" cy="90" r="9" fill="#c9bfff"/><g class="vp1"><path d="M100 90L28 196M100 90L172 196" stroke="#bfe9ff" stroke-width="2"/><path d="M12 196Q100 262 188 196Z" fill="url(#vy)"/><text x="100" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#bff0ff">CÓ</text></g><g class="vp2"><path d="M720 90L648 196M720 90L792 196" stroke="#f6c8ff" stroke-width="2"/><path d="M632 196Q720 262 808 196Z" fill="url(#vn)"/><text x="720" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#ffd2fb">KHÔNG</text></g></g></svg></div></div>
+ <div class="tm"></div></section>
+
+<!-- 15 Ảnh -->
+<section class="s ev-s zs" data-mode="tech" data-cx="270" data-src="a/ev15-1.jpg" data-iw="540" data-ih="1170" data-z="[[160,415,295,690],[255,325,460,660]]" data-l='["HOÀNG MỸ LINH","THẦY HIỆU PHÓ"]'><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="sps"><img class="sph" src="a/sup1.jpg" alt="" style="--x:726px;--y:550px;--r:-2deg;--d:2.6s"><img class="sph" src="a/sup2.jpg" alt="" style="--x:1186px;--y:550px;--r:1.5deg;--d:3.2s"><img class="sph" src="a/sup3.jpg" alt="" style="--x:1646px;--y:550px;--r:-1.5deg;--d:3.8s"></div><div class="spdim"></div><div class="dos" style="left:270px"></div></section>
+<!-- 16 Video 2B -->
+<section class="s ev-s vzs"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="vz"><div class="vmain"><video class="vm" src="a/video-2b.mp4" poster="a/ev16-1.jpg" controls playsinline preload="auto"></video><i class="trk"><b>THẦY HIỆU PHÓ</b></i></div>
+ <div class="vzoom"><div class="vzin"><video class="vzv" src="a/video-2b.mp4" muted playsinline preload="auto"></video></div><i class="vscan"></i><span class="vk">ZOOM ×<em>1.3</em></span><span class="vrec">● THEO DÕI · THẦY HIỆU PHÓ</span></div>
+ <div class="vside"><h2 class="t r" style="--i:2" data-t="ĐOẠN VIDEO QUAY LÉN 2B">ĐOẠN VIDEO QUAY LÉN 2B</h2><div class="trs"></div><p class="vhint">Bấm vào video để phát</p></div></div></section>
+
+<!-- 17 Vote -->
+<section class="s vote-s"><div class="bg vote"><img src="a/fb.jpg" alt=""></div>
+ <div class="vt"><h2 class="t r" data-t="VOTE BÌNH CHỌN">VOTE BÌNH CHỌN</h2>
+  <p class="vq r" style="--i:2">Dựa trên toàn bộ những thông tin đã được công bố cho đến thời điểm này, quý vị có đồng ý cho Hoàng Mỹ Linh tiếp tục theo học tại Đại học Vạn Lâm không?</p>
+  <div class="r" style="--i:4"><svg class="vsc" viewBox="0 0 820 320"><defs><linearGradient id="vy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a6cff"/></linearGradient><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2fb"/><stop offset="1" stop-color="#9a3cf0"/></linearGradient><linearGradient id="vmt" x1="0" x2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#4b3bd0"/></linearGradient></defs><ellipse cx="410" cy="302" rx="120" ry="14" fill="url(#vmt)"/><rect x="402" y="70" width="16" height="232" rx="6" fill="url(#vmt)"/><circle cx="410" cy="58" r="24" fill="#8fd0ff"/><path d="M394 58Q410 46 426 58Q410 70 394 58Z" fill="#fff"/><circle cx="410" cy="58" r="5" fill="#1a2380"/><g class="vb"><rect x="90" y="84" width="640" height="12" rx="6" fill="url(#vmt)"/><circle cx="100" cy="90" r="9" fill="#c9bfff"/><circle cx="720" cy="90" r="9" fill="#c9bfff"/><g class="vp1"><path d="M100 90L28 196M100 90L172 196" stroke="#bfe9ff" stroke-width="2"/><path d="M12 196Q100 262 188 196Z" fill="url(#vy)"/><text x="100" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#bff0ff">CÓ</text></g><g class="vp2"><path d="M720 90L648 196M720 90L792 196" stroke="#f6c8ff" stroke-width="2"/><path d="M632 196Q720 262 808 196Z" fill="url(#vn)"/><text x="720" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#ffd2fb">KHÔNG</text></g></g></svg></div></div>
+ <div class="tm"></div></section>
+
+<!-- 18 Video 3A -->
+<section class="s ev-s"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="evd withtitle"><video class="doc" src="a/video-3a.mp4" poster="a/ev18-1.jpg" controls playsinline preload="metadata"></video><h2 class="t r" style="--i:2" data-t="VIDEO 3A">VIDEO 3A</h2></div></section>
+<!-- 19 -->
+<section class="s ev-s pz" data-p="[[[0, 180, 688, 572, 740], [0, 210, 961, 572, 1014]], [[1, 143, 222, 540, 338]], [[1, 224, 487, 545, 535], [1, 146, 934, 538, 1016]]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="evd two"><figure class="doc pd"><img src="a/ev19-2.jpg" alt="Chứng cứ"></figure><figure class="doc pd" style="--i:2"><img src="a/ev19-1.jpg" alt="Chứng cứ"></figure></div></section>
+<!-- 20 -->
+<section class="s ev-s pz" data-p="[[[0, 50, 376, 362, 442], [0, 110, 551, 456, 612]], [[0, 56, 646, 366, 712], [0, 135, 814, 452, 875]], [[1, 70, 88, 600, 150], [1, 70, 198, 600, 256]], [[1, 160, 370, 600, 460], [1, 60, 602, 600, 662]]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="evd two"><figure class="doc pd"><img src="a/ev20-1.jpg" alt="Chứng cứ"></figure><figure class="doc pd" style="--i:2"><img src="a/ev20-2.jpg" alt="Chứng cứ"></figure></div></section>
+
+<!-- 21 Vote -->
+<section class="s vote-s"><div class="bg vote"><img src="a/fb.jpg" alt=""></div>
+ <div class="vt"><h2 class="t r" data-t="VOTE BÌNH CHỌN">VOTE BÌNH CHỌN</h2>
+  <p class="vq r" style="--i:2">Với những thông tin mới này, quý vị có đồng ý cho Hoàng Mỹ Linh tiếp tục theo học tại Đại học Vạn Lâm không?</p>
+  <div class="r" style="--i:4"><svg class="vsc" viewBox="0 0 820 320"><defs><linearGradient id="vy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a6cff"/></linearGradient><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2fb"/><stop offset="1" stop-color="#9a3cf0"/></linearGradient><linearGradient id="vmt" x1="0" x2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#4b3bd0"/></linearGradient></defs><ellipse cx="410" cy="302" rx="120" ry="14" fill="url(#vmt)"/><rect x="402" y="70" width="16" height="232" rx="6" fill="url(#vmt)"/><circle cx="410" cy="58" r="24" fill="#8fd0ff"/><path d="M394 58Q410 46 426 58Q410 70 394 58Z" fill="#fff"/><circle cx="410" cy="58" r="5" fill="#1a2380"/><g class="vb"><rect x="90" y="84" width="640" height="12" rx="6" fill="url(#vmt)"/><circle cx="100" cy="90" r="9" fill="#c9bfff"/><circle cx="720" cy="90" r="9" fill="#c9bfff"/><g class="vp1"><path d="M100 90L28 196M100 90L172 196" stroke="#bfe9ff" stroke-width="2"/><path d="M12 196Q100 262 188 196Z" fill="url(#vy)"/><text x="100" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#bff0ff">CÓ</text></g><g class="vp2"><path d="M720 90L648 196M720 90L792 196" stroke="#f6c8ff" stroke-width="2"/><path d="M632 196Q720 262 808 196Z" fill="url(#vn)"/><text x="720" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#ffd2fb">KHÔNG</text></g></g></svg></div></div>
+ <div class="tm"></div></section>
+
+<!-- 22-28 -->
+<section class="s ev-s zs" data-mode="plain" data-src="a/ev22-1.jpg" data-iw="1132" data-ih="1600" data-z="[[80, 688, 1045, 988]]" data-zo='[{"x":760,"k":2.35}]'><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div><div class="ath" data-step="1"><svg class="run" viewBox="0 0 300 330"><defs><radialGradient id="rgo" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#3f63ff" stop-opacity=".55"/><stop offset="1" stop-color="#3f63ff" stop-opacity="0"/></radialGradient></defs>
+<circle cx="150" cy="160" r="150" fill="url(#rgo)"/>
+<g class="spd" stroke="#9fe4ff" stroke-width="4" stroke-linecap="round"><path d="M40 120h46"/><path d="M20 170h60"/><path d="M50 220h36"/></g>
+<path d="M30 318H270" stroke="rgba(159,228,255,.5)" stroke-width="3" stroke-dasharray="14 10" class="trk2"/>
+<ellipse cx="150" cy="318" rx="58" ry="7" fill="rgba(5,8,38,.6)" class="rsh"/>
+<g class="bod">
+ <g class="lgB"><path d="M152 182L152 248" stroke="#a45ad8" stroke-width="22" stroke-linecap="round"/><g class="shB"><path d="M152 248L152 306" stroke="#a45ad8" stroke-width="18" stroke-linecap="round"/><path d="M152 306L170 308" stroke="#7d3cc0" stroke-width="12" stroke-linecap="round"/></g></g>
+ <g class="arB"><path d="M164 100L164 146" stroke="#a45ad8" stroke-width="14" stroke-linecap="round"/><g class="faB"><path d="M164 146L164 180" stroke="#a45ad8" stroke-width="12" stroke-linecap="round"/></g></g>
+ <path d="M168 96Q158 140 152 184" stroke="#f2a6ff" stroke-width="34" stroke-linecap="round" fill="none"/>
+ <path d="M156 132H178" stroke="#9fe4ff" stroke-width="6" stroke-linecap="round"/>
+ <g class="lgA"><path d="M152 182L152 248" stroke="#f2a6ff" stroke-width="24" stroke-linecap="round"/><g class="shA"><path d="M152 248L152 306" stroke="#f2a6ff" stroke-width="20" stroke-linecap="round"/><path d="M152 306L172 308" stroke="#ffd2fb" stroke-width="13" stroke-linecap="round"/></g></g>
+ <g class="arA"><path d="M168 100L168 146" stroke="#ffd2fb" stroke-width="15" stroke-linecap="round"/><g class="faA"><path d="M168 146L168 180" stroke="#ffd2fb" stroke-width="13" stroke-linecap="round"/></g></g>
+ <g class="pony"><path d="M160 52Q128 50 116 74Q130 66 146 70" fill="#3b1f7a"/></g>
+ <circle cx="176" cy="62" r="22" fill="#ffd2fb"/><path d="M156 56Q170 34 196 52Q186 44 170 48Z" fill="#3b1f7a"/>
+</g></svg><b>NGUYỄN KHÁNH AN</b><span>Vận động viên – Đội điền kinh THPT Nguyên Phong</span></div></section>
+<section class="s ev-s zs" data-mode="plain" data-src="a/ev23-1.jpg" data-iw="1037" data-ih="1383" data-z="[[35, 545, 1030, 599], [35, 988, 1025, 1053]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div></section>
+<section class="s ev-s"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="evd"><figure class="doc"><img src="a/ev24-1.jpg" alt="Chứng cứ"></figure></div></section>
+<section class="s ev-s"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="evd"><figure class="doc"><img src="a/ev25-1.jpg" alt="Chứng cứ"></figure></div></section>
+<section class="s ev-s zs" data-mode="plain" data-src="a/ev26-1.jpg" data-iw="1600" data-ih="900" data-z="[[110, 755, 1150, 818]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div></section>
+<section class="s ev-s zs" data-mode="plain" data-src="a/ev27-1.jpg" data-iw="738" data-ih="1045" data-z="[[300, 452, 700, 508], [300, 672, 700, 728], [300, 742, 700, 808]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div></section>
+<section class="s ev-s"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="evd"><figure class="doc"><img src="a/ev28-1.jpg" alt="Chứng cứ"></figure></div></section>
+
+<!-- 29 Vote -->
+<section class="s vote-s"><div class="bg vote"><img src="a/fb.jpg" alt=""></div>
+ <div class="vt"><h2 class="t r" data-t="VOTE BÌNH CHỌN">VOTE BÌNH CHỌN</h2>
+  <p class="vq r" style="--i:2">Với những thông tin mới này, quý vị có đồng ý cho Hoàng Mỹ Linh tiếp tục theo học tại Đại học Vạn Lâm không?</p>
+  <div class="r" style="--i:4"><svg class="vsc" viewBox="0 0 820 320"><defs><linearGradient id="vy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a6cff"/></linearGradient><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2fb"/><stop offset="1" stop-color="#9a3cf0"/></linearGradient><linearGradient id="vmt" x1="0" x2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#4b3bd0"/></linearGradient></defs><ellipse cx="410" cy="302" rx="120" ry="14" fill="url(#vmt)"/><rect x="402" y="70" width="16" height="232" rx="6" fill="url(#vmt)"/><circle cx="410" cy="58" r="24" fill="#8fd0ff"/><path d="M394 58Q410 46 426 58Q410 70 394 58Z" fill="#fff"/><circle cx="410" cy="58" r="5" fill="#1a2380"/><g class="vb"><rect x="90" y="84" width="640" height="12" rx="6" fill="url(#vmt)"/><circle cx="100" cy="90" r="9" fill="#c9bfff"/><circle cx="720" cy="90" r="9" fill="#c9bfff"/><g class="vp1"><path d="M100 90L28 196M100 90L172 196" stroke="#bfe9ff" stroke-width="2"/><path d="M12 196Q100 262 188 196Z" fill="url(#vy)"/><text x="100" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#bff0ff">CÓ</text></g><g class="vp2"><path d="M720 90L648 196M720 90L792 196" stroke="#f6c8ff" stroke-width="2"/><path d="M632 196Q720 262 808 196Z" fill="url(#vn)"/><text x="720" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#ffd2fb">KHÔNG</text></g></g></svg></div></div>
+ <div class="tm"></div></section>
+
+<!-- 30 -->
+<section class="s ev-s zs" data-mode="plain" data-src="a/ev30-1.jpg" data-iw="844" data-ih="1193" data-z="[[150, 552, 612, 604]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
+ <div class="dos"></div></section>
+
+<!-- 31 Verdict -->
+<section class="s">
+ <div class="bg court"><img src="a/fb.jpg" alt=""></div>
+ <style>
+ .vd{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:110px;text-align:center}
+ .vd .t{font-size:54px;white-space:nowrap}
+ .vd .lead{max-width:1400px;margin:26px 0 50px;font-size:30px}
+ .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;width:100%;text-align:left}
+ .opt{display:flex;gap:26px;align-items:center;padding:30px 34px;min-height:150px}
+ .opt b{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:500 46px/1 var(--serif);color:#fff;border:1px solid rgba(240,180,255,.7);background:radial-gradient(circle at 35% 30%,rgba(255,220,255,.35),rgba(130,80,255,.25) 60%)}
+ .opt span{font:500 30px/1.3 var(--serif);color:#fff}
+ </style>
+ <div class="ct vd">
+  <h2 class="t r" data-t="HỘI ĐỒNG BỒI THẨM ĐOÀN – PHÁN QUYẾT CUỐI CÙNG">HỘI ĐỒNG BỒI THẨM ĐOÀN – PHÁN QUYẾT CUỐI CÙNG</h2>
+  <p class="lead r" style="--i:2">Sau khi xem xét toàn bộ bằng chứng và lời trình bày của hai bên, Hội đồng quyết định hình thức xử lý đối với Hoàng Mỹ Linh:</p>
+  <div class="opts">
+   <div class="card opt r" style="--i:4"><b>A</b><span>Buộc thôi học</span></div>
+   <div class="card opt r" style="--i:5"><b>B</b><span>Tiếp tục học nhưng chịu hình thức kỷ luật</span></div>
+   <div class="card opt r" style="--i:6"><b>C</b><span>Tiếp tục học và không áp dụng hình thức kỷ luật cá nhân</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 32 Video ReThink moment -->
+<section class="s">
+ <div class="bg frame"><img src="a/frame.jpg" alt=""></div>
+ <style>
+ .rtm{display:flex;flex-direction:column;justify-content:center;gap:40px;padding-left:140px}
+ .rtm .t{font-size:74px;max-width:640px}
+ .rtm .screen{width:640px}
+ </style>
+ <div class="ct rtm">
+  <h2 class="t r" data-t="VIDEO RETHINK MOMENT">VIDEO RETHINK MOMENT</h2>
+  <div class="screen r" style="--i:2"><div class="play"></div></div>
+ </div>
+</section>
+
+<!-- 33 Kết thúc -->
+<section class="s" data-chrome="0">
+ <div class="bg frame"><img src="a/frame.jpg" alt=""></div>
+ <style>
+ .end{display:flex;flex-direction:column;justify-content:center;padding-left:140px}
+ .end .isc{font-size:40px}
+ .end .bev{font-size:104px;margin:34px 0 30px;text-align:left}
+ .end .adm{margin:0;font-size:46px}
+ </style>
+ <div class="ct end">
+  <div class="isc r">INTERACTIVE SOCIAL COURT</div>
+  <div class="bev r" style="--i:2" data-t="Behind&#10;Everyday&#10;Verdicts">Behind<br>Everyday<br>Verdicts</div>
+  <div class="adm r" style="--i:4">THE ADMISSION</div>
+ </div>
+</section>
+
+<div id="chrome">
+ <div class="brand">INTERACTIVE SOCIAL COURT · <i>Re</i>THINK</div>
+ <div class="case">THE ADMISSION</div>
+ <div id="bar"><i></i></div>
+ <div id="num"></div>
+</div>
+</div>
+
+<style>
+#lb{position:fixed;inset:0;z-index:20;background:rgba(2,3,18,.94);display:none;align-items:center;justify-content:center;cursor:zoom-out;padding:2vh 2vw}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:96vh;box-shadow:0 0 80px rgba(90,120,255,.45)}
+#help{position:fixed;left:16px;bottom:12px;z-index:10;font:400 13px/1.4 var(--sans);color:#7f88c0;transition:opacity 1s}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:10;display:flex;gap:8px;opacity:0;transition:opacity .4s}body.mv #nav,#nav:focus-within{opacity:1}
+#nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(170,190,255,.35);background:rgba(10,16,80,.6);color:#dfe3ff;font:500 18px/1 var(--sans);cursor:pointer}
+#nav button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+</style>
+<div id="lb"><img alt=""></div>
+<div id="help">← → chuyển slide · F toàn màn hình · T bấm giờ biểu quyết · bấm vào video để phát · nhấp vào chứng cứ để phóng to</div>
+<div id="nav"><button id="prev" aria-label="Slide trước">‹</button><button id="fs" aria-label="Toàn màn hình">⤢</button><button id="next" aria-label="Slide sau">›</button></div>
+
+<script>
+{
+const stage=document.getElementById('stage');
+const S=[...document.querySelectorAll('.s')];
+const N=S.length;
+const amb='<div class="amb"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="st"></i><i class="st"></i><i class="st"></i><i class="gl"></i><i class="gl"></i></div>';
+S.forEach(s=>{const bg=s.querySelector('.bg');if(bg&&!bg.classList.contains('solid')&&!bg.classList.contains('ev'))bg.insertAdjacentHTML('afterend',amb)});
+document.querySelectorAll('.zs').forEach(z=>{const iw=+z.dataset.iw,ih=+z.dataset.ih,H=Math.round(Math.min(850,1640*ih/iw)),W=Math.round(H*iw/ih),d=z.querySelector('.dos'),mode=z.dataset.mode||'dossier';d.style.setProperty('--w',W+'px');d.style.setProperty('--h',H+'px');d.style.setProperty('--src',`url("${z.dataset.src}")`);z.classList.add(mode+'m');
+ z._r=JSON.parse(z.dataset.z);z._k=W/iw;z._W=W;z._H=H;z._cx=+(z.dataset.cx||960);z._st=0;z._sp=[...z.querySelectorAll('.sph')];z._steps=z._r.length+1+z._sp.length;z._apply=()=>zapply(z);
+ let hint='Bấm chuột để xem các đoạn được đánh dấu',hd='1.8s';
+ if(mode==='dossier'){const pn=n=>`<div class="pn p${n}"><u></u><em></em></div>`;hd='4.6s';
+  d.innerHTML=`<div class="fold"><div class="fb"></div></div><div class="zm"><div class="paper">${pn(2)}${pn(1)}${pn(3)}<div class="sheetglow"></div></div><div class="hl"></div></div><div class="fold"><div class="ff"><b>HỒ SƠ</b><span>THE ADMISSION</span><i></i></div></div>`}
+ else{let fr='';if(mode==='tech'){const L=JSON.parse(z.dataset.l||'[]');fr=z._r.map((r,j)=>{const [x0,y0,x1,y1]=r.map(v=>v*z._k);return `<div class="tf${j?' cy':''}" style="--j:${j};left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px"><b></b></div>`}).join('')+'<div class="tstat">ĐANG NHẬN DIỆN NHÂN VẬT</div>';hint='Bấm chuột để nhận diện từng nhân vật';
+   d.innerHTML=`<div class="zm"><div class="pimg"><img src="${z.dataset.src}" alt=""></div>${fr}<div class="hl"></div></div>`;d.querySelectorAll('.tf b').forEach((b,j)=>b.textContent=L[j]||'')}
+  else d.innerHTML=`<div class="zm"><div class="pimg"><img src="${z.dataset.src}" alt=""></div><div class="hl"></div></div>`;
+  if(mode==='mail'){hd='4s';const rh=76,top=96,ti=1,ct=top+ti*rh;d.style.setProperty('--ct',ct+'px');d.style.setProperty('--cb',(H-ct-rh)+'px');d.style.setProperty('--sx',(W-140)+'px');d.style.setProperty('--sy',(H-120)+'px');d.style.setProperty('--cx',(260+(W-260)*.42)+'px');d.style.setProperty('--cy',(ct+rh/2)+'px');
+   const rows=[0,1,2,3,4,5].map(i=>i===ti?`<div class="mr tg" style="--i:${i}"><b></b><span></span><em>Hộp thư đến</em></div>`:`<div class="mr" style="--i:${i}"><b><i style="width:${55+(i*37)%40}%"></i></b><span><i style="width:${35+(i*53)%50}%"></i></span></div>`).join('');
+   d.insertAdjacentHTML('beforeend',`<div class="mail"><div class="mbar"><svg class="env" viewBox="0 0 40 30"><rect x="1.5" y="1.5" width="37" height="27" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M3 4l17 13L37 4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><strong>Hộp thư đến</strong><span class="ms">Tìm kiếm thư</span></div><div class="mbody"><div class="mside"><i class="on">Hộp thư đến</i><i>Có gắn dấu sao</i><i>Đã gửi</i><i>Thư nháp</i></div><div class="mlist">${rows}</div></div><i class="clk"></i><svg class="cur" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.8L9.5 20z" fill="#fff" stroke="#0a0d40" stroke-width="1.6" stroke-linejoin="round"/></svg></div>`);
+   d.querySelector('.mr.tg b').textContent=z.dataset.from;d.querySelector('.mr.tg span').textContent=z.dataset.subj}}
+ z.style.setProperty('--hd',hd);const h=document.createElement('div');h.className='hint';h.textContent=hint;z.appendChild(h)});
+document.querySelectorAll('.pz').forEach(z=>{z._p=JSON.parse(z.dataset.p);z._figs=[...z.querySelectorAll('figure.doc')];z.style.setProperty('--hd','1.8s');z.insertAdjacentHTML('beforeend','<div class="cal"></div><div class="hint">Bấm chuột để xem các đoạn được đánh dấu</div>');z._st=0;z._steps=z._p.length+1;z._apply=()=>papply(z)});
+
+/* video 2B: synced zoom frame + transcript */
+const TR2B=[]; /* [[giây, "lời thoại"], ...] */
+document.querySelectorAll('.vzs').forEach(z=>{const vm=z.querySelector('.vm'),vz=z.querySelector('.vzv'),trk=z.querySelector('.trk'),ke=z.querySelector('.vk em'),trs=z.querySelector('.trs');
+ const T=[[0,.56,.47],[20,.56,.47],[23,.62,.5],[25,.66,.52],[35,.66,.52],[37,.62,.52],[60,.62,.52]];
+ const at=t=>{for(let i=1;i<T.length;i++)if(t<=T[i][0]){const [a,ax,ay]=T[i-1],[b,bx,by]=T[i],u=(t-a)/(b-a||1);return [ax+(bx-ax)*u,ay+(by-ay)*u]}return T[T.length-1].slice(1)};
+ let raf=0,shown=-1;
+ const upd=()=>{const t=vm.currentTime||0,k=1.3+.75*Math.min(1,t/40)**.8,[cx,cy]=at(t),W=540,H=960,PW=540,PH=880;
+  let l=PW/2-cx*W*k,tp=PH/2-cy*H*k;l=Math.min(0,Math.max(PW-W*k,l));tp=Math.min(0,Math.max(PH-H*k,tp));
+  vz.style.transform=`translate(${l}px,${tp}px) scale(${k})`;ke.textContent=k.toFixed(1);
+  const fx=-l/(W*k),fy=-tp/(H*k),fw=PW/(W*k),fh=PH/(H*k),sx=(H*9/16)/W;
+  Object.assign(trk.style,{left:(fx*100)+'%',top:(fy*100*960/960)+'%',width:(fw*100)+'%',height:(fh*100)+'%'});
+  if(Math.abs(vz.currentTime-t)>.2)vz.currentTime=t;
+  let n=-1;TR2B.forEach((c,i)=>{if(c[0]<=t)n=i});
+  if(n!==shown){if(n<shown)trs.innerHTML='';shown=n;trs.querySelectorAll('p').forEach(p=>p.classList.add('old'));const st=trs.children.length;for(let i=st;i<=n;i++){const p=document.createElement('p'),b=document.createElement('b');b.textContent=new Date(TR2B[i][0]*1000).toISOString().slice(15,19);p.append(b,TR2B[i][1]);trs.append(p)}while(trs.children.length>6)trs.firstChild.remove()}
+  if(!vm.paused)raf=requestAnimationFrame(upd)};
+ vm.addEventListener('play',()=>{z.classList.add('zon');vz.currentTime=vm.currentTime;vz.play().catch(()=>{});cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)});
+ vm.addEventListener('pause',()=>{vz.pause();cancelAnimationFrame(raf);upd()});
+ vm.addEventListener('seeked',upd);
+ z._reset=()=>{vm.pause();vm.currentTime=0;vz.pause();z.classList.remove('zon');trs.innerHTML='';shown=-1;upd()};
+ vz.addEventListener('loadedmetadata',upd)});
+function pick(sv,side){const vb=sv.querySelector('.vb'),ps=[...sv.querySelectorAll('.vp1,.vp2')];
+ if(side&&sv.dataset.pick===side)side=null;
+ if(!side){sv.classList.remove('picked','pky','pkn');delete sv.dataset.pick;[vb,...ps].forEach(e=>e.style.transform='');return}
+ [vb,...ps].forEach(e=>e.style.transform=getComputedStyle(e).transform);sv.classList.add('picked');void sv.getBoundingClientRect();
+ const a=side==='yes'?-17:17;vb.style.transform=`rotate(${a}deg)`;ps.forEach(e=>e.style.transform=`rotate(${-a}deg)`);
+ sv.dataset.pick=side;sv.classList.toggle('pky',side==='yes');sv.classList.toggle('pkn',side==='no')}
+function papply(z){const cal=z.querySelector('.cal'),st=z._st,n=z._p.length;z.querySelectorAll('.ob').forEach(e=>e.remove());z.classList.toggle('z1',st>0&&st<=n);z.classList.toggle('zd',st>n);
+ if(!(st>0&&st<=n)){cal.className='cal';return}
+ const it=z._p[st-1],L=it.length,col=it.every(([f,x0,y0,x1,y1])=>(x1-x0)/(y1-y0)>1.6);
+ cal.innerHTML=it.map(([f,x0,y0,x1,y1],i)=>{const im=z._figs[f].querySelector('img'),iw=im.naturalWidth||1,ih=im.naturalHeight||1,bw=x1-x0,bh=y1-y0,k=Math.min(col?1400/bw:(1560/L-60)/bw,col?(700/L-(L>1?40:0))/bh:700/bh,3.2);
+  z._figs[f].insertAdjacentHTML('beforeend',`<i class="ob" style="left:${x0/iw*100}%;top:${y0/ih*100}%;width:${bw/iw*100}%;height:${bh/ih*100}%"></i>`);
+  return (i&&z.dataset.ne?'<em class="ne">≠</em>':'')+`<div class="crop" style="--j:${i};width:${bw*k}px;height:${bh*k}px;background-image:url('${im.getAttribute('src')}');background-size:${iw*k}px ${ih*k}px;background-position:${-x0*k}px ${-y0*k}px"></div>`}).join('');
+ cal.className='cal'+(col?' col':'');void cal.offsetWidth;cal.classList.add('on')}
+document.querySelectorAll('.flips').forEach((f,fi)=>{const cs=[...f.querySelectorAll('.fc')];
+ cs.forEach((c,j)=>{c.style.setProperty('--sd',(-j*1.3)+'s');c.style.setProperty('--bd',(j*1.7)+'s');c.querySelector('.bkf').innerHTML='<div class="shad"></div><div class="pend"><i></i><b><svg viewBox="0 0 150 94"><g class="lid"><path d="M4 47Q75-14 146 47Q75 108 4 47Z" fill="#f4f8ff" stroke="#2a2f9a" stroke-width="3"/><g class="ir"><circle cx="75" cy="47" r="27" fill="#2a45ff"/><circle cx="75" cy="47" r="27" fill="none" stroke="#7a4dff" stroke-width="5"/><circle cx="75" cy="47" r="13" fill="#050826"/><circle cx="66" cy="38" r="5" fill="#fff" opacity=".8"/></g></g></svg></b></div>';c.querySelector('.fi').insertAdjacentHTML('beforeend','<div class="flash"></div>')});
+ f.insertAdjacentHTML('beforeend','<div class="hint4">Bấm chuột để lật từng thẻ</div>');
+ f._steps=cs.length;f._st=0;f._apply=()=>{cs.forEach((c,j)=>c.classList.toggle('open',j<f._st));f.classList.toggle('done4',f._st>0)}});
+function zapply(z){const zm=z.querySelector('.zm'),hl=z.querySelector('.hl'),n=z._r.length,st=z._st;
+ const ex=z._sp?z._sp.length:0;z.classList.toggle('z1',st>0&&st<=n);z.classList.toggle('zd',st>n+ex);z.classList.toggle('spf',st>n&&st<=n+ex);if(z._sp)z._sp.forEach((e,j)=>e.classList.toggle('big',st===n+1+j));
+ z.querySelectorAll('.tf').forEach((t,j)=>t.classList.toggle('act',j===st-1));
+ z.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('show',+e.dataset.step===st));const zo=(JSON.parse(z.dataset.zo||'[]'))[st-1]||{};
+ if(st>0&&st<=n){const [x0,y0,x1,y1]=z._r[st-1].map(v=>v*z._k),w=x1-x0,h=y1-y0,k=Math.min(zo.k||2.7,1560/w,620/h),px=(x0+x1)/2-z._W/2,py=(y0+y1)/2-z._H/2;
+  zm.style.transform=`translate(${(zo.x||960)-z._cx-px*k}px,${-10-py*k}px) scale(${k})`;Object.assign(hl.style,{left:x0-6+'px',top:y0-6+'px',width:w+12+'px',height:h+12+'px'})}
+ else zm.style.transform=''}
+function step(dir){const z=S[cur];if(!z||!z._steps)return false;const ns=z._st+dir;if(ns<0||ns>z._steps)return false;z._st=ns;z._apply();return true}
+document.querySelectorAll('.tm').forEach(t=>{t.outerHTML='<div class="timer" title="Bấm để bắt đầu / dừng (T)"><svg viewBox="0 0 460 460"><circle class="tr" cx="230" cy="230" r="222"/><circle class="tp" cx="230" cy="230" r="222"/><g class="tks"><line class="tk" x1="430.0" y1="230.0" x2="416.0" y2="230.0"/><line class="tk" x1="428.9" y1="250.9" x2="420.9" y2="250.1"/><line class="tk" x1="425.6" y1="271.6" x2="417.8" y2="269.9"/><line class="tk" x1="420.2" y1="291.8" x2="412.6" y2="289.3"/><line class="tk" x1="412.7" y1="311.3" x2="405.4" y2="308.1"/><line class="tk" x1="403.2" y1="330.0" x2="391.1" y2="323.0"/><line class="tk" x1="391.8" y1="347.6" x2="385.3" y2="342.9"/><line class="tk" x1="378.6" y1="363.8" x2="372.7" y2="358.5"/><line class="tk" x1="363.8" y1="378.6" x2="358.5" y2="372.7"/><line class="tk" x1="347.6" y1="391.8" x2="342.9" y2="385.3"/><line class="tk" x1="330.0" y1="403.2" x2="323.0" y2="391.1"/><line class="tk" x1="311.3" y1="412.7" x2="308.1" y2="405.4"/><line class="tk" x1="291.8" y1="420.2" x2="289.3" y2="412.6"/><line class="tk" x1="271.6" y1="425.6" x2="269.9" y2="417.8"/><line class="tk" x1="250.9" y1="428.9" x2="250.1" y2="420.9"/><line class="tk" x1="230.0" y1="430.0" x2="230.0" y2="416.0"/><line class="tk" x1="209.1" y1="428.9" x2="209.9" y2="420.9"/><line class="tk" x1="188.4" y1="425.6" x2="190.1" y2="417.8"/><line class="tk" x1="168.2" y1="420.2" x2="170.7" y2="412.6"/><line class="tk" x1="148.7" y1="412.7" x2="151.9" y2="405.4"/><line class="tk" x1="130.0" y1="403.2" x2="137.0" y2="391.1"/><line class="tk" x1="112.4" y1="391.8" x2="117.1" y2="385.3"/><line class="tk" x1="96.2" y1="378.6" x2="101.5" y2="372.7"/><line class="tk" x1="81.4" y1="363.8" x2="87.3" y2="358.5"/><line class="tk" x1="68.2" y1="347.6" x2="74.7" y2="342.9"/><line class="tk" x1="56.8" y1="330.0" x2="68.9" y2="323.0"/><line class="tk" x1="47.3" y1="311.3" x2="54.6" y2="308.1"/><line class="tk" x1="39.8" y1="291.8" x2="47.4" y2="289.3"/><line class="tk" x1="34.4" y1="271.6" x2="42.2" y2="269.9"/><line class="tk" x1="31.1" y1="250.9" x2="39.1" y2="250.1"/><line class="tk" x1="30.0" y1="230.0" x2="44.0" y2="230.0"/><line class="tk" x1="31.1" y1="209.1" x2="39.1" y2="209.9"/><line class="tk" x1="34.4" y1="188.4" x2="42.2" y2="190.1"/><line class="tk" x1="39.8" y1="168.2" x2="47.4" y2="170.7"/><line class="tk" x1="47.3" y1="148.7" x2="54.6" y2="151.9"/><line class="tk" x1="56.8" y1="130.0" x2="68.9" y2="137.0"/><line class="tk" x1="68.2" y1="112.4" x2="74.7" y2="117.1"/><line class="tk" x1="81.4" y1="96.2" x2="87.3" y2="101.5"/><line class="tk" x1="96.2" y1="81.4" x2="101.5" y2="87.3"/><line class="tk" x1="112.4" y1="68.2" x2="117.1" y2="74.7"/><line class="tk" x1="130.0" y1="56.8" x2="137.0" y2="68.9"/><line class="tk" x1="148.7" y1="47.3" x2="151.9" y2="54.6"/><line class="tk" x1="168.2" y1="39.8" x2="170.7" y2="47.4"/><line class="tk" x1="188.4" y1="34.4" x2="190.1" y2="42.2"/><line class="tk" x1="209.1" y1="31.1" x2="209.9" y2="39.1"/><line class="tk" x1="230.0" y1="30.0" x2="230.0" y2="44.0"/><line class="tk" x1="250.9" y1="31.1" x2="250.1" y2="39.1"/><line class="tk" x1="271.6" y1="34.4" x2="269.9" y2="42.2"/><line class="tk" x1="291.8" y1="39.8" x2="289.3" y2="47.4"/><line class="tk" x1="311.3" y1="47.3" x2="308.1" y2="54.6"/><line class="tk" x1="330.0" y1="56.8" x2="323.0" y2="68.9"/><line class="tk" x1="347.6" y1="68.2" x2="342.9" y2="74.7"/><line class="tk" x1="363.8" y1="81.4" x2="358.5" y2="87.3"/><line class="tk" x1="378.6" y1="96.2" x2="372.7" y2="101.5"/><line class="tk" x1="391.8" y1="112.4" x2="385.3" y2="117.1"/><line class="tk" x1="403.2" y1="130.0" x2="391.1" y2="137.0"/><line class="tk" x1="412.7" y1="148.7" x2="405.4" y2="151.9"/><line class="tk" x1="420.2" y1="168.2" x2="412.6" y2="170.7"/><line class="tk" x1="425.6" y1="188.4" x2="417.8" y2="190.1"/><line class="tk" x1="428.9" y1="209.1" x2="420.9" y2="209.9"/></g></svg></div><div class="tclock"><b>01:00</b><span>Bấm để bắt đầu tính giờ · 1 phút</span></div><i class="alarm"></i>'});
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`};
+stage.style.transformOrigin='0 0';
+const fit2=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.left=(innerWidth-1920*k)/2+'px';stage.style.top=(innerHeight-1080*k)/2+'px';stage.style.transform=`scale(${k})`};
+addEventListener('resize',fit2);fit2();
+const chrome=document.getElementById('chrome'),bar=document.querySelector('#bar i'),num=document.getElementById('num');
+let cur=-1,tick=null,left=60;
+const pad=n=>String(n).padStart(2,'0');
+function stopTimer(reset){clearInterval(tick);tick=null;const s=S[cur];if(!s)return;const t=s.querySelector('.timer');if(!t)return;t.classList.remove('run');s.classList.remove('run');if(reset){left=60;s.classList.remove('urgent','tdone');draw(s)}}
+function draw(s){const t=s.querySelector('.timer');if(!t)return;t.querySelector('.tp').style.strokeDashoffset=1395*(1-left/60);const b=s.querySelector('.tclock b');b.textContent=left===60?'01:00':'00:'+pad(left);
+ t.querySelectorAll('.tk').forEach((k,i)=>k.classList.toggle('gone',i<60-left));
+ s.classList.toggle('urgent',left<=10&&left>0&&!!tick);s.classList.toggle('tdone',left===0);
+ s.querySelector('.tclock span').textContent=left===0?'Hết giờ biểu quyết':tick?'Thời gian biểu quyết còn lại':left<60?'Tạm dừng · bấm để tiếp tục':'Bấm để bắt đầu tính giờ · 1 phút';
+ b.classList.remove('beat');void b.offsetWidth;if(tick)b.classList.add('beat');t.classList.toggle('done',left===0)}
+function toggleTimer(){const s=S[cur],t=s&&s.querySelector('.timer');if(!t)return;if(tick){stopTimer(false);draw(s);return}if(left===0)left=60;t.classList.add('run');s.classList.add('run');tick=setInterval(()=>{left--;if(left<=0){left=0;stopTimer(false)}draw(s)},1000);draw(s)}
+function go(i){i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+ const sw=cur>=0&&i===cur+1&&S[i].dataset.swap;if(cur>=0){const o=S[cur];stopTimer(true);o.querySelectorAll('video').forEach(v=>v.pause());o.classList.add('out');if(sw)o.classList.add('swapout');clearTimeout(o._t);o._t=setTimeout(()=>o.classList.remove('on','out','swapout'),sw?1550:1000)}
+ cur=i;const s=S[i];clearTimeout(s._t);s.classList.remove('out','swapout','swapped');clearTimeout(s._sw);if(sw){s.classList.add('swapin','swapped');s._sw=setTimeout(()=>s.classList.remove('swapin'),1550)}s.classList.add('on');if(s._steps){s._st=0;s._apply()}if(s._reset)s._reset();s.querySelectorAll('.vsc').forEach(v=>pick(v,null));left=60;draw(s);
+ chrome.classList.toggle('hide',s.dataset.chrome==='0');
+ bar.style.width=((i+1)/N*100)+'%';num.innerHTML='<b>'+pad(i+1)+'</b> / '+N;
+ const v=s.querySelector('video');if(v){v.currentTime=0}
+ try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.addEventListener('click',e=>{const d=e.target.closest('figure.doc:not(.pd)');if(d){lbi.src=d.querySelector('img').src;lb.classList.add('on');return}const sv=e.target.closest('.vsc');if(sv){const r=sv.getBoundingClientRect();pick(sv,e.clientX<r.left+r.width/2?'yes':'no');return}if(e.target.closest('.timer')||(S[cur]&&S[cur].classList.contains('vote-s')&&!e.target.closest('#nav,button'))){toggleTimer();return}if(!e.target.closest('#nav,video,button')&&S[cur]&&S[cur]._steps){if(!step(1))go(cur+1)}});
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+const fs=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.getElementById('prev').onclick=e=>{e.stopPropagation();step(-1)||go(cur-1)};document.getElementById('next').onclick=e=>{e.stopPropagation();step(1)||go(cur+1)};document.getElementById('fs').onclick=fs;
+addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape'||e.key===' ')lb.classList.remove('on');return}
+ const k=e.key;if(['ArrowRight','PageDown',' ','ArrowDown'].includes(k)){e.preventDefault();step(1)||go(cur+1)}else if(['ArrowLeft','PageUp','ArrowUp'].includes(k)){e.preventDefault();step(-1)||go(cur-1)}else if(k==='Home')go(0);else if(k==='End')go(N-1);else if(k==='f'||k==='F')fs();else if(k==='t'||k==='T')toggleTimer()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+const h=parseInt((location.hash.match(/^#s(\d+)$/)||[])[1]);go(h?h-1:0);
+setTimeout(()=>document.getElementById('help').style.opacity=0,7000);
+let mvT;addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(mvT);mvT=setTimeout(()=>document.body.classList.remove('mv'),2200)});
+}
+</script>
+</body>
+</html>
