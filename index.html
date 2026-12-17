@@ -130,23 +130,6 @@ p{margin:0}
  </div>
 </section>
 
-<!-- 2 Video 1 -->
-<section class="s">
- <div class="bg court dim"><img src="a/fb.jpg" alt=""></div>
- <style>
- .vid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px}
- .screen{position:relative;width:1180px;aspect-ratio:16/9;border:1px solid rgba(170,195,255,.4);background:radial-gradient(ellipse at 50% 45%,rgba(60,90,255,.35),rgba(5,8,38,.9) 70%);box-shadow:0 0 80px rgba(70,100,255,.35),inset 0 0 120px rgba(5,8,38,.8);display:grid;place-items:center}
- .play{width:128px;height:128px;border-radius:50%;border:2px solid rgba(220,235,255,.7);display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(230,245,255,.4),rgba(90,130,255,.15) 60%)}
- .play::after{content:"";margin-left:10px;border-left:38px solid #fff;border-top:24px solid transparent;border-bottom:24px solid transparent}
- .s.on .play{animation:pulse 3.2s ease-in-out infinite}
- @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(160,200,255,.45)}50%{box-shadow:0 0 0 26px rgba(160,200,255,0)}}
- </style>
- <div class="ct vid">
-  <h2 class="t r" data-t="VIDEO 1">VIDEO 1</h2>
-  <div class="screen r" style="--i:2"><div class="play"></div></div>
- </div>
-</section>
-
 <!-- 3 Lưu ý -->
 <section class="s">
  <div class="bg court dim"><img src="a/fb.jpg" alt=""></div>
@@ -169,6 +152,23 @@ p{margin:0}
    <div class="card r" style="--i:3"><div class="n">2</div><h3>Tính chất hư cấu</h3><p>Toàn bộ câu chuyện, nhân vật và tình tiết đều được xây dựng hư cấu, không nhằm ám chỉ hay phản ánh bất kỳ cá nhân, tổ chức, ngôi trường hoặc quốc gia nào ngoài đời thực.</p></div>
    <div class="card r" style="--i:4"><div class="n">3</div><h3>Tính đa chiều của nội dung</h3><p>Các lập luận, lời khai và chứng cứ được đưa ra nhằm thể hiện những góc nhìn khác nhau về vụ việc, không đại diện cho quan điểm hay lập trường của Ban Tổ chức.</p></div>
   </div>
+ </div>
+</section>
+
+<!-- 2 Video 1 -->
+<section class="s">
+ <div class="bg court dim"><img src="a/fb.jpg" alt=""></div>
+ <style>
+ .vid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px}
+ .screen{position:relative;width:1180px;aspect-ratio:16/9;border:1px solid rgba(170,195,255,.4);background:radial-gradient(ellipse at 50% 45%,rgba(60,90,255,.35),rgba(5,8,38,.9) 70%);box-shadow:0 0 80px rgba(70,100,255,.35),inset 0 0 120px rgba(5,8,38,.8);display:grid;place-items:center}
+ .play{width:128px;height:128px;border-radius:50%;border:2px solid rgba(220,235,255,.7);display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(230,245,255,.4),rgba(90,130,255,.15) 60%)}
+ .play::after{content:"";margin-left:10px;border-left:38px solid #fff;border-top:24px solid transparent;border-bottom:24px solid transparent}
+ .s.on .play{animation:pulse 3.2s ease-in-out infinite}
+ @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(160,200,255,.45)}50%{box-shadow:0 0 0 26px rgba(160,200,255,0)}}
+ </style>
+ <div class="ct vid">
+  <h2 class="t r" data-t="VIDEO 1">VIDEO 1</h2>
+  <div class="screen r" style="--i:2"><div class="play"></div></div>
  </div>
 </section>
 
@@ -539,6 +539,23 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
 .sz .hint{position:absolute;left:0;right:0;bottom:76px;text-align:center;font:400 20px/1 var(--sans);color:var(--soft);opacity:0}
 .sz.z1 .hint,.sz.zd .hint{opacity:0!important}
 </style>
+<style>
+.stg{background:radial-gradient(ellipse 70% 60% at 50% 45%,#101c5c,#060a2a 60%,#02030d)}
+.stgc{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.stgk{font:500 34px/1 var(--serif);letter-spacing:.3em;color:var(--pink);padding-left:.3em}
+.stgn{position:relative;margin:10px 0 0;font:400 300px/.9 var(--serif);background:linear-gradient(180deg,#fff 15%,#f0c6ff 60%,#d98cf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stgn::before{content:attr(data-t);position:absolute;inset:0;color:transparent;text-shadow:0 0 80px rgba(220,140,255,.6);z-index:-1}
+.stgl{width:0;height:1px;margin:34px auto 30px;background:linear-gradient(90deg,transparent,#f2a6ff,transparent)}
+.s.on .stgl{animation:stgl 1.4s var(--e) .9s both}@keyframes stgl{to{width:520px}}
+.stgd{display:flex;gap:26px;align-items:center;justify-content:center}
+.stgd i{position:relative;width:16px;height:16px;border-radius:50%;border:2px solid rgba(180,200,255,.5)}
+.stgd i.p{background:#9fe4ff;border-color:#9fe4ff}
+.stgd i.c{background:#f2a6ff;border-color:#f2a6ff;box-shadow:0 0 0 6px rgba(242,166,255,.2),0 0 24px #f2a6ff}
+.s.on .stgd i.c{animation:stgp 1.6s ease-in-out 1.6s infinite}@keyframes stgp{50%{box-shadow:0 0 0 14px rgba(242,166,255,0),0 0 30px #f2a6ff}}
+.stgd i+i::before{content:"";position:absolute;right:100%;top:50%;width:26px;height:2px;margin-top:-1px;background:rgba(180,200,255,.3)}
+.stgd b{display:block;position:absolute;top:28px;left:50%;transform:translateX(-50%);font:400 15px/1 var(--mono);color:var(--soft);white-space:nowrap}
+.s.on .stgn{animation:stgn 1.8s var(--e) .3s both}@keyframes stgn{from{opacity:0;letter-spacing:.3em;transform:scale(1.15)}to{opacity:1;letter-spacing:0;transform:none}}
+</style>
 <!-- 7 -->
 <section class="s ev-s zs" data-src="a/ev7-1.jpg" data-iw="794" data-ih="1123" data-z="[[30,234,763,300],[30,347,570,474],[54,986,720,1052]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
  <div class="dos"></div></section>
@@ -610,6 +627,11 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
   <p class="vnote r" style="--i:3">Kính mời quý vị bỏ phiếu Có hoặc Không.</p>
   <div class="r" style="--i:4"><svg class="vsc" viewBox="0 0 820 320"><defs><linearGradient id="vy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a6cff"/></linearGradient><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2fb"/><stop offset="1" stop-color="#9a3cf0"/></linearGradient><linearGradient id="vmt" x1="0" x2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#4b3bd0"/></linearGradient></defs><ellipse cx="410" cy="302" rx="120" ry="14" fill="url(#vmt)"/><rect x="402" y="70" width="16" height="232" rx="6" fill="url(#vmt)"/><circle cx="410" cy="58" r="24" fill="#8fd0ff"/><path d="M394 58Q410 46 426 58Q410 70 394 58Z" fill="#fff"/><circle cx="410" cy="58" r="5" fill="#1a2380"/><g class="vb"><rect x="90" y="84" width="640" height="12" rx="6" fill="url(#vmt)"/><circle cx="100" cy="90" r="9" fill="#c9bfff"/><circle cx="720" cy="90" r="9" fill="#c9bfff"/><g class="vp1"><path d="M100 90L28 196M100 90L172 196" stroke="#bfe9ff" stroke-width="2"/><path d="M12 196Q100 262 188 196Z" fill="url(#vy)"/><text x="100" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#bff0ff">CÓ</text></g><g class="vp2"><path d="M720 90L648 196M720 90L792 196" stroke="#f6c8ff" stroke-width="2"/><path d="M632 196Q720 262 808 196Z" fill="url(#vn)"/><text x="720" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#ffd2fb">KHÔNG</text></g></g></svg></div></div>
  <div class="tm"></div></section>
+<section class="s stage">
+ <div class="bg stg solid"></div>
+ <div class="ct stgc"><div class="stgk r">CHẶNG</div><div class="stgn" data-t="2">2</div><div class="stgl"></div><div class="stgd r" style="--i:6"><i class="p"><b>0</b></i><i class="p"><b>1</b></i><i class="c"><b>2</b></i><i class=""><b>3</b></i><i class=""><b>4</b></i><i class=""><b>5</b></i></div></div>
+</section>
+
 
 <!-- 10 -->
 <section class="s ev-s pz" data-ne="1" data-p="[[[0, 35, 168, 660, 270], [1, 35, 168, 665, 290]], [[0, 35, 286, 660, 420], [1, 35, 286, 665, 390]], [[0, 35, 795, 660, 910], [1, 35, 678, 665, 795]]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
@@ -630,14 +652,19 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
   <p class="vq r" style="--i:2">Với những thông tin mà các bạn đã được tiếp cận cho đến thời điểm này, bạn có muốn giữ Linh tiếp tục theo học tại trường không?</p>
   <div class="r" style="--i:4"><svg class="vsc" viewBox="0 0 820 320"><defs><linearGradient id="vy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a6cff"/></linearGradient><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2fb"/><stop offset="1" stop-color="#9a3cf0"/></linearGradient><linearGradient id="vmt" x1="0" x2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#4b3bd0"/></linearGradient></defs><ellipse cx="410" cy="302" rx="120" ry="14" fill="url(#vmt)"/><rect x="402" y="70" width="16" height="232" rx="6" fill="url(#vmt)"/><circle cx="410" cy="58" r="24" fill="#8fd0ff"/><path d="M394 58Q410 46 426 58Q410 70 394 58Z" fill="#fff"/><circle cx="410" cy="58" r="5" fill="#1a2380"/><g class="vb"><rect x="90" y="84" width="640" height="12" rx="6" fill="url(#vmt)"/><circle cx="100" cy="90" r="9" fill="#c9bfff"/><circle cx="720" cy="90" r="9" fill="#c9bfff"/><g class="vp1"><path d="M100 90L28 196M100 90L172 196" stroke="#bfe9ff" stroke-width="2"/><path d="M12 196Q100 262 188 196Z" fill="url(#vy)"/><text x="100" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#bff0ff">CÓ</text></g><g class="vp2"><path d="M720 90L648 196M720 90L792 196" stroke="#f6c8ff" stroke-width="2"/><path d="M632 196Q720 262 808 196Z" fill="url(#vn)"/><text x="720" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#ffd2fb">KHÔNG</text></g></g></svg></div></div>
  <div class="tm"></div></section>
+<section class="s stage">
+ <div class="bg stg solid"></div>
+ <div class="ct stgc"><div class="stgk r">CHẶNG</div><div class="stgn" data-t="3">3</div><div class="stgl"></div><div class="stgd r" style="--i:6"><i class="p"><b>0</b></i><i class="p"><b>1</b></i><i class="p"><b>2</b></i><i class="c"><b>3</b></i><i class=""><b>4</b></i><i class=""><b>5</b></i></div></div>
+</section>
+
 
 <!-- 15 Ảnh -->
 <section class="s ev-s zs" data-mode="tech" data-cx="337" data-h="780" data-src="a/ev15-3.jpg" data-iw="1536" data-ih="2048" data-z="[[785,1225,975,1700],[575,1190,840,1700]]" data-l='["HOÀNG MỸ LINH","THẦY HIỆU PHÓ"]'><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
  <div class="sps"><img class="sph" src="a/ev15-2.jpg" alt="" style="--x:860px;--y:550px;--r:-2deg;--d:2.6s"><img class="sph" src="a/sup2.jpg" alt="" style="--x:1275px;--y:550px;--r:1.5deg;--d:3.2s"><img class="sph" src="a/sup3.jpg" alt="" style="--x:1690px;--y:550px;--r:-1.5deg;--d:3.8s"></div><div class="spdim"></div><div class="dos" style="left:337px"></div></section>
 <!-- 16 Video 2B -->
 <section class="s ev-s vzs" data-tr="[[1.5, &quot;Thầy: Linh, em biết thầy đã muốn nói chuyện này với em từ lâu rồi không?&quot;], [7.0, &quot;Thầy: Thầy luôn tìm cách để được gặp em, được nói chuyện với em. Có lẽ em cũng nhận ra điều đó.&quot;], [14.0, &quot;Thầy: Ban đầu thầy nghĩ đó chỉ là sự quan tâm bình thường. Nhưng càng ngày, thầy càng nhận ra không phải vậy.&quot;], [22.5, &quot;Linh: Thầy...&quot;], [24.5, &quot;Thầy: Thầy biết vị trí của mình không cho phép thầy nói những điều này. Nhưng thầy thực sự có tình cảm với em.&quot;], [34.5, &quot;Thầy: Thầy không mong em phải trả lời ngay. Thầy chỉ muốn em biết tình cảm của thầy là thật.&quot;], [41.0, &quot;Thầy: Em đừng vội tránh mặt thầy. Ít nhất hãy cho thầy cơ hội được giải thích...&quot;], [50.0, &quot;Thầy: Linh, thầy...&quot;]]" data-track="[[0,0.56,0.47],[20,0.56,0.47],[23,0.62,0.5],[25,0.66,0.52],[35,0.66,0.52],[37,0.62,0.52],[60,0.62,0.52]]" data-kmax=".75" data-kt="40"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
- <div class="vz"><div class="vmain"><video class="vm" src="a/video-2b.mp4" poster="a/ev16-1.jpg" controls playsinline preload="auto"></video><i class="trk"><b>THẦY HIỆU PHÓ</b></i></div>
- <div class="vzoom"><div class="vzin"><video class="vzv" src="a/video-2b.mp4" muted playsinline preload="auto"></video></div><i class="vscan"></i><span class="vk">ZOOM ×<em>1.3</em></span><span class="vrec">● THEO DÕI · THẦY HIỆU PHÓ</span></div>
+ <div class="vz"><div class="vmain"><video class="vm" src="a/video-2b-loud.mp4" poster="a/ev16-1.jpg" controls playsinline preload="auto"></video><i class="trk"><b>THẦY HIỆU PHÓ</b></i></div>
+ <div class="vzoom"><div class="vzin"><video class="vzv" src="a/video-2b-loud.mp4" muted playsinline preload="auto"></video></div><i class="vscan"></i><span class="vk">ZOOM ×<em>1.3</em></span><span class="vrec">● THEO DÕI · THẦY HIỆU PHÓ</span></div>
  <div class="vside"><h2 class="t r" style="--i:2" data-t="ĐOẠN VIDEO QUAY LÉN 2B">ĐOẠN VIDEO QUAY LÉN 2B</h2><div class="trs"></div><p class="vhint">Bấm vào video để phát</p></div></div></section>
 
 <!-- 17 Vote -->
@@ -646,11 +673,16 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
   <p class="vq r" style="--i:2">Dựa trên toàn bộ những thông tin đã được công bố cho đến thời điểm này, quý vị có đồng ý cho Hoàng Mỹ Linh tiếp tục theo học tại Đại học Vạn Lâm không?</p>
   <div class="r" style="--i:4"><svg class="vsc" viewBox="0 0 820 320"><defs><linearGradient id="vy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a6cff"/></linearGradient><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2fb"/><stop offset="1" stop-color="#9a3cf0"/></linearGradient><linearGradient id="vmt" x1="0" x2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#4b3bd0"/></linearGradient></defs><ellipse cx="410" cy="302" rx="120" ry="14" fill="url(#vmt)"/><rect x="402" y="70" width="16" height="232" rx="6" fill="url(#vmt)"/><circle cx="410" cy="58" r="24" fill="#8fd0ff"/><path d="M394 58Q410 46 426 58Q410 70 394 58Z" fill="#fff"/><circle cx="410" cy="58" r="5" fill="#1a2380"/><g class="vb"><rect x="90" y="84" width="640" height="12" rx="6" fill="url(#vmt)"/><circle cx="100" cy="90" r="9" fill="#c9bfff"/><circle cx="720" cy="90" r="9" fill="#c9bfff"/><g class="vp1"><path d="M100 90L28 196M100 90L172 196" stroke="#bfe9ff" stroke-width="2"/><path d="M12 196Q100 262 188 196Z" fill="url(#vy)"/><text x="100" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#bff0ff">CÓ</text></g><g class="vp2"><path d="M720 90L648 196M720 90L792 196" stroke="#f6c8ff" stroke-width="2"/><path d="M632 196Q720 262 808 196Z" fill="url(#vn)"/><text x="720" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#ffd2fb">KHÔNG</text></g></g></svg></div></div>
  <div class="tm"></div></section>
+<section class="s stage">
+ <div class="bg stg solid"></div>
+ <div class="ct stgc"><div class="stgk r">CHẶNG</div><div class="stgn" data-t="4">4</div><div class="stgl"></div><div class="stgd r" style="--i:6"><i class="p"><b>0</b></i><i class="p"><b>1</b></i><i class="p"><b>2</b></i><i class="p"><b>3</b></i><i class="c"><b>4</b></i><i class=""><b>5</b></i></div></div>
+</section>
+
 
 <!-- 18 Video 3A -->
 <section class="s ev-s vzs" data-tr="[[3.5, &quot;Ơ tại sao thầy lại ở đây ạ&quot;], [5.5, &quot;Thầy mua nước cho em này (đưa nước)&quot;], [7.2, &quot;Em cảm ơn ạ&quot;], [8.4, &quot;À đây đây để thầy mở cho (giật lấy)&quot;], [13.5, &quot;Em cảm ơn ạ (cúi đầu)&quot;]]" data-track="[[0,0.7,0.49],[3,0.7,0.46],[4,0.62,0.48],[5,0.6,0.46],[6,0.58,0.4],[7,0.66,0.34],[8,0.62,0.4],[9,0.55,0.3],[10,0.47,0.38],[11,0.68,0.38],[12,0.53,0.39],[13,0.47,0.41],[14,0.8,0.46],[16,0.8,0.46]]" data-kmax=".5" data-kt="12"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
- <div class="vz"><div class="vmain"><video class="vm" src="a/video-3a.mp4" poster="a/ev18-1.jpg" controls playsinline preload="auto"></video><i class="trk"><b>HÀNH ĐỘNG</b></i></div>
- <div class="vzoom"><div class="vzin"><video class="vzv" src="a/video-3a.mp4" muted playsinline preload="auto"></video></div><i class="vscan"></i><span class="vk">ZOOM ×<em>1.3</em></span><span class="vrec">● THEO DÕI · HÀNH ĐỘNG</span></div>
+ <div class="vz"><div class="vmain"><video class="vm" src="a/video-3a-loud.mp4" poster="a/ev18-1.jpg" controls playsinline preload="auto"></video><i class="trk"><b>HÀNH ĐỘNG</b></i></div>
+ <div class="vzoom"><div class="vzin"><video class="vzv" src="a/video-3a-loud.mp4" muted playsinline preload="auto"></video></div><i class="vscan"></i><span class="vk">ZOOM ×<em>1.3</em></span><span class="vrec">● THEO DÕI · HÀNH ĐỘNG</span></div>
  <div class="vside"><h2 class="t r" style="--i:2" data-t="VIDEO 3A">VIDEO 3A</h2><div class="trs"></div><p class="vhint">Bấm vào video để phát</p></div></div></section>
 <!-- 19 -->
 <section class="s ev-s pz" data-p="[[[0, 175, 682, 578, 748], [0, 205, 955, 578, 1018]], [[1, 140, 215, 547, 345]], [[1, 222, 480, 547, 541], [1, 142, 928, 547, 1018]]]"><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
@@ -665,6 +697,11 @@ video.doc{cursor:default;display:block;height:860px;width:auto;background:#000}
   <p class="vq r" style="--i:2">Với những thông tin mới này, quý vị có đồng ý cho Hoàng Mỹ Linh tiếp tục theo học tại Đại học Vạn Lâm không?</p>
   <div class="r" style="--i:4"><svg class="vsc" viewBox="0 0 820 320"><defs><linearGradient id="vy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff0ff"/><stop offset="1" stop-color="#2a6cff"/></linearGradient><linearGradient id="vn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2fb"/><stop offset="1" stop-color="#9a3cf0"/></linearGradient><linearGradient id="vmt" x1="0" x2="1"><stop offset="0" stop-color="#9b8cff"/><stop offset="1" stop-color="#4b3bd0"/></linearGradient></defs><ellipse cx="410" cy="302" rx="120" ry="14" fill="url(#vmt)"/><rect x="402" y="70" width="16" height="232" rx="6" fill="url(#vmt)"/><circle cx="410" cy="58" r="24" fill="#8fd0ff"/><path d="M394 58Q410 46 426 58Q410 70 394 58Z" fill="#fff"/><circle cx="410" cy="58" r="5" fill="#1a2380"/><g class="vb"><rect x="90" y="84" width="640" height="12" rx="6" fill="url(#vmt)"/><circle cx="100" cy="90" r="9" fill="#c9bfff"/><circle cx="720" cy="90" r="9" fill="#c9bfff"/><g class="vp1"><path d="M100 90L28 196M100 90L172 196" stroke="#bfe9ff" stroke-width="2"/><path d="M12 196Q100 262 188 196Z" fill="url(#vy)"/><text x="100" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#bff0ff">CÓ</text></g><g class="vp2"><path d="M720 90L648 196M720 90L792 196" stroke="#f6c8ff" stroke-width="2"/><path d="M632 196Q720 262 808 196Z" fill="url(#vn)"/><text x="720" y="300" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-weight="600" font-size="46" fill="#ffd2fb">KHÔNG</text></g></g></svg></div></div>
  <div class="tm"></div></section>
+<section class="s stage">
+ <div class="bg stg solid"></div>
+ <div class="ct stgc"><div class="stgk r">CHẶNG</div><div class="stgn" data-t="5">5</div><div class="stgl"></div><div class="stgd r" style="--i:6"><i class="p"><b>0</b></i><i class="p"><b>1</b></i><i class="p"><b>2</b></i><i class="p"><b>3</b></i><i class="p"><b>4</b></i><i class="c"><b>5</b></i></div></div>
+</section>
+
 
 <!-- 22-28 -->
 <section class="s ev-s zs" data-mode="plain" data-src="a/ev22-1.jpg" data-iw="1132" data-ih="1600" data-z="[[80, 688, 1045, 988]]" data-zo='[{"x":760,"k":2.35}]'><div class="bg ev"><img src="a/fb.jpg" alt=""><div class="beam"></div></div>
@@ -857,7 +894,7 @@ document.querySelectorAll('.pz').forEach(z=>{z._p=JSON.parse(z.dataset.p);z._fig
 /* video 2B: synced zoom frame + transcript */
 const TR2B=[]; /* [[giây, "lời thoại"], ...] */
 document.querySelectorAll('.vzs').forEach(z=>{const vm=z.querySelector('.vm'),vz=z.querySelector('.vzv'),trk=z.querySelector('.trk'),ke=z.querySelector('.vk em'),trs=z.querySelector('.trs');
- const TR=z.dataset.tr?JSON.parse(z.dataset.tr):(z.querySelector('[src="a/video-2b.mp4"]')?TR2B:[]);const T=JSON.parse(z.dataset.track),KM=+z.dataset.kmax||.75,KT=+z.dataset.kt||40;
+ const TR=z.dataset.tr?JSON.parse(z.dataset.tr):(z.querySelector('[src="a/video-2b-loud.mp4"]')?TR2B:[]);const T=JSON.parse(z.dataset.track),KM=+z.dataset.kmax||.75,KT=+z.dataset.kt||40;
  const at=t=>{for(let i=1;i<T.length;i++)if(t<=T[i][0]){const [a,ax,ay]=T[i-1],[b,bx,by]=T[i],u=(t-a)/(b-a||1);return [ax+(bx-ax)*u,ay+(by-ay)*u]}return T[T.length-1].slice(1)};
  let raf=0,shown=-1;
  const upd=()=>{const t=vm.currentTime||0,k=1.3+KM*Math.min(1,t/KT)**.8,[cx,cy]=at(t),W=540,H=960,PW=540,PH=880;
@@ -953,7 +990,7 @@ function go(i){i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
  cur=i;const s=S[i];clearTimeout(s._t);s.classList.remove('out','swapout','swapped');clearTimeout(s._sw);if(sw){s.classList.add('swapin','swapped');s._sw=setTimeout(()=>s.classList.remove('swapin'),1550)}s.classList.add('on');if(s._steps){s._st=0;s._apply()}if(s._reset)s._reset();s.querySelectorAll('.vsc').forEach(v=>pick(v,null));s.querySelectorAll('.opts').forEach(o=>{o.classList.remove('picked');o.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'))});left=60;draw(s);
  chrome.classList.toggle('hide',s.dataset.chrome==='0');
  bar.style.width=((i+1)/N*100)+'%';num.innerHTML='<b>'+pad(i+1)+'</b> / '+N;
- const v=s.querySelector('video');if(v){v.currentTime=0}
+ const v=s.querySelector('video');if(v){v.currentTime=0}s.querySelectorAll('video.vm,video.doc').forEach(x=>{x.muted=false;x.volume=1});
  try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
 document.addEventListener('click',e=>{const d=e.target.closest('figure.doc:not(.pd)');if(d){lbi.src=d.querySelector('img').src;lb.classList.add('on');return}const op=e.target.closest('.verdict .opt');if(op){const os=op.parentElement,on=!op.classList.contains('sel');os.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));op.classList.toggle('sel',on);os.classList.toggle('picked',on);return}const sv=e.target.closest('.vsc');if(sv){const r=sv.getBoundingClientRect();pick(sv,e.clientX<r.left+r.width/2?'yes':'no');return}if(e.target.closest('.timer')||(S[cur]&&S[cur].classList.contains('vote-s')&&!e.target.closest('#nav,button'))){toggleTimer();return}if(!e.target.closest('#nav,video,button')&&S[cur]&&S[cur]._steps){if(!step(1))go(cur+1)}});
